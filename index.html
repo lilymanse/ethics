@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>도덕2 기말고사 만점 노트 (미래엔 2·3·4단원)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Gowun Dodum (본문) & Jua (제목) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+  <style>
+    /* 기본 폰트 크기 변수 (보통 17px / 크게 20px / 아주 크게 23px) */
+    :root {
+      --app-font-size: 17px;
+      --bg-cream: #FDFBF7;
+    }
+
+    html {
+      font-size: var(--app-font-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Gowun Dodum', sans-serif;
+      background-color: var(--bg-cream);
+      color: #2D3748;
+      line-height: 1.72;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .font-title {
+      font-family: 'Jua', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* 스크롤바 숨기기 (칩 가로 스크롤용) */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 음성 재생 파형 애니메이션 */
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      animation: wave 0.9s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.6s; }
+    .wave-paused .wave-bar {
+      animation: none;
+      transform: scaleY(0.35);
+    }
+
+    /* 부드러운 페이드인 */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.28s ease-out;
+    }
+
+    /* 빈칸 퀴즈 하이라이트 버튼 */
+    .blank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 5.5rem;
+      padding: 0.15rem 0.65rem;
+      margin: 0 0.18rem;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      vertical-align: baseline;
+    }
+
+    /* 하단 네비게이션 안전 여백 */
+    .pb-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 상단 고정 헤더 ==================== -->
+  <header class="sticky top-0 z-40 bg-[#FDFBF7]/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- 앱 로고 & 타이틀 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#F8BBD0] via-[#BBDEFB] to-[#B2DFDB] flex items-center justify-center shadow-sm text-xl">
+          📘
+        </div>
+        <div>
+          <h1 class="font-title text-lg sm:text-xl text-slate-800 leading-tight">도덕2 기말고사 만점 노트</h1>
+          <p class="text-[0.72rem] text-slate-500 leading-tight">미래엔 교과서 Ⅱ·Ⅲ·Ⅳ단원 완벽 대비</p>
+        </div>
+      </div>
+
+      <!-- 글자 크기 조절 컨트롤 -->
+      <div class="flex items-center gap-1 bg-white border border-stone-200 rounded-2xl p-1 shadow-xs" role="group" aria-label="글자 크기 조절">
+        <span class="text-[0.72rem] text-slate-500 pl-2 pr-1 hidden sm:inline font-bold">글자크기</span>
+        <button id="font-sm" onclick="setFontSize('normal')" class="font-size-btn px-2.5 py-1.5 rounded-xl text-[0.78rem] font-bold transition-all min-h-[36px]">보통</button>
+        <button id="font-md" onclick="setFontSize('large')" class="font-size-btn px-2.5 py-1.5 rounded-xl text-[0.78rem] font-bold transition-all min-h-[36px]">크게</button>
+        <button id="font-lg" onclick="setFontSize('xlarge')" class="font-size-btn px-2.5 py-1.5 rounded-xl text-[0.78rem] font-bold transition-all min-h-[36px]">아주 크게</button>
+      </div>
+    </div>
+
+    <!-- 태블릿/데스크톱용 상단 메인 탭 네비게이션 -->
+    <nav class="hidden md:block border-t border-stone-200/60 bg-white/80">
+      <div class="max-w-5xl mx-auto px-4 flex gap-2 py-2">
+        <button onclick="switchTab('study')" data-tab="study" class="nav-tab-desktop flex-1 py-2.5 px-4 rounded-2xl font-title text-base flex items-center justify-center gap-2 transition-all">
+          <span>📖</span><span>핵심 정리 & 음성 듣기</span>
+        </button>
+        <button onclick="switchTab('blank')" data-tab="blank" class="nav-tab-desktop flex-1 py-2.5 px-4 rounded-2xl font-title text-base flex items-center justify-center gap-2 transition-all">
+          <span>✏️</span><span>빈칸 암기장</span>
+        </button>
+        <button onclick="switchTab('practice')" data-tab="practice" class="nav-tab-desktop flex-1 py-2.5 px-4 rounded-2xl font-title text-base flex items-center justify-center gap-2 transition-all">
+          <span>📝</span><span>단원별 연습 문제</span>
+        </button>
+        <button onclick="switchTab('mock')" data-tab="mock" class="nav-tab-desktop flex-1 py-2.5 px-4 rounded-2xl font-title text-base flex items-center justify-center gap-2 transition-all">
+          <span>🏆</span><span>실전 모의고사</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 pt-4 pb-28 md:pb-12">
+
+    <!-- ==================== TAB 1: 단원별 핵심 정리 & 음성 듣기 ==================== -->
+    <section id="tab-study" class="tab-section animate-fade-in">
+      <!-- 대단원 선택 버튼 -->
+      <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-4">
+        <button onclick="selectStudyUnit(2)" id="study-unit-btn-2" class="study-unit-btn p-3 rounded-2xl border-2 text-left transition-all shadow-xs min-h-[68px]">
+          <div class="text-[0.72rem] font-bold opacity-80">Ⅱ단원</div>
+          <div class="font-title text-sm sm:text-base leading-snug">타인과의 관계</div>
+        </button>
+        <button onclick="selectStudyUnit(3)" id="study-unit-btn-3" class="study-unit-btn p-3 rounded-2xl border-2 text-left transition-all shadow-xs min-h-[68px]">
+          <div class="text-[0.72rem] font-bold opacity-80">Ⅲ단원</div>
+          <div class="font-title text-sm sm:text-base leading-snug">사회·공동체</div>
+        </button>
+        <button onclick="selectStudyUnit(4)" id="study-unit-btn-4" class="study-unit-btn p-3 rounded-2xl border-2 text-left transition-all shadow-xs min-h-[68px]">
+          <div class="text-[0.72rem] font-bold opacity-80">Ⅳ단원</div>
+          <div class="font-title text-sm sm:text-base leading-snug">자연과의 관계</div>
+        </button>
+      </div>
+
+      <!-- 소단원(챕터) 선택 칩 -->
+      <div class="mb-4">
+        <div class="flex items-center justify-between mb-1.5 px-1">
+          <span class="text-xs font-bold text-slate-500">소단원(챕터) 선택</span>
+          <button onclick="playUnitAllSummaries()" id="btn-unit-all-tts" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-slate-700 hover:bg-stone-50 shadow-xs flex items-center gap-1.5 min-h-[34px]">
+            <span>🎧</span><span>이 단원 전체 요약 연속 듣기</span>
+          </button>
+        </div>
+        <div id="study-chapter-chips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1.5"></div>
+      </div>
+
+      <!-- 음성 듣기(TTS) 플레이어 카드 -->
+      <div id="tts-player-card" class="rounded-3xl p-4 sm:p-5 mb-5 border shadow-sm transition-colors">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-3">
+            <div id="tts-wave" class="wave-paused flex items-end gap-1 h-7 w-8 justify-center bg-white/80 rounded-xl p-1.5 shadow-xs">
+              <span class="wave-bar w-1 h-full rounded-full bg-current"></span>
+              <span class="wave-bar w-1 h-4/5 rounded-full bg-current"></span>
+              <span class="wave-bar w-1 h-full rounded-full bg-current"></span>
+              <span class="wave-bar w-1 h-3/5 rounded-full bg-current"></span>
+              <span class="wave-bar w-1 h-4/5 rounded-full bg-current"></span>
+            </div>
+            <div>
+              <div class="font-title text-base flex items-center gap-1.5">
+                <span>🔊 핵심 요약 음성 듣기</span>
+              </div>
+              <p id="tts-status-text" class="text-xs opacity-80">재생 버튼을 누르면 이 챕터의 핵심 내용을 읽어드려요.</p>
+            </div>
+          </div>
+
+          <!-- 속도 조절 -->
+          <div class="flex items-center gap-1 bg-white/80 rounded-2xl p-1 border border-black/5">
+            <button onclick="setTTSSpeed(0.8)" data-speed="0.8" class="tts-speed-btn px-2.5 py-1 rounded-xl text-xs font-bold min-h-[34px]">0.8x</button>
+            <button onclick="setTTSSpeed(1.0)" data-speed="1.0" class="tts-speed-btn px-2.5 py-1 rounded-xl text-xs font-bold min-h-[34px]">1.0x</button>
+            <button onclick="setTTSSpeed(1.2)" data-speed="1.2" class="tts-speed-btn px-2.5 py-1 rounded-xl text-xs font-bold min-h-[34px]">1.2x</button>
+          </div>
+        </div>
+
+        <!-- 재생 컨트롤 & 진행 표시 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleTTSPlay()" id="tts-play-btn" class="flex-1 sm:flex-none px-5 py-2.5 rounded-2xl font-bold text-white shadow-sm flex items-center justify-center gap-2 min-h-[46px] transition-transform active:scale-95">
+            <span id="tts-play-icon">▶</span>
+            <span id="tts-play-label">요약 듣기</span>
+          </button>
+          <button onclick="stopTTS()" id="tts-stop-btn" class="px-4 py-2.5 rounded-2xl font-bold bg-white/90 text-slate-700 border border-black/10 hover:bg-white min-h-[46px] transition-transform active:scale-95">
+            ⏹ 정지
+          </button>
+          <div id="tts-progress-pill" class="hidden text-xs font-bold bg-white/85 px-3 py-2 rounded-xl text-slate-700 ml-auto">
+            0 / 0 문장
+          </div>
+        </div>
+
+        <!-- 현재 읽고 있는 문장 표시창 -->
+        <div id="tts-current-sentence" class="hidden mt-3 p-3 rounded-2xl bg-white/90 text-sm text-slate-800 border border-black/5 shadow-xs leading-relaxed">
+        </div>
+
+        <!-- 브라우저 미지원 안내 -->
+        <div id="tts-unsupported" class="hidden mt-2 text-xs text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200">
+          ⚠️ 현재 사용 중인 브라우저에서는 음성 합성을 지원하지 않습니다. Chrome, Safari, Edge 브라우저를 이용해 주세요.
+        </div>
+      </div>
+
+      <!-- 챕터 학습 내용 컨테이너 -->
+      <div id="study-content" class="space-y-4"></div>
+
+      <!-- 이전/다음 챕터 이동 버튼 -->
+      <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-stone-200">
+        <button onclick="navigateChapter(-1)" id="btn-prev-chapter" class="px-4 py-3 rounded-2xl bg-white border border-stone-200 font-bold text-slate-700 hover:bg-stone-50 shadow-xs min-h-[48px] flex items-center gap-1.5">
+          <span>←</span><span>이전 챕터</span>
+        </button>
+        <button onclick="navigateChapter(1)" id="btn-next-chapter" class="px-4 py-3 rounded-2xl bg-white border border-stone-200 font-bold text-slate-700 hover:bg-stone-50 shadow-xs min-h-[48px] flex items-center gap-1.5">
+          <span>다음 챕터</span><span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 핵심 단어 빈칸 퀴즈 (암기장) ==================== -->
+    <section id="tab-blank" class="tab-section hidden animate-fade-in">
+      <!-- 상단 필터 & 모드 전환 -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200 shadow-sm mb-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-title text-xl text-slate-800 flex items-center gap-2">
+            <span>✏️</span><span>핵심 단어 빈칸 암기장</span>
+          </h2>
+          <!-- 모드 전환 스위치 -->
+          <div class="flex bg-stone-100 p-1 rounded-2xl gap-1">
+            <button onclick="setBlankMode('flash')" id="blank-mode-flash" class="px-3.5 py-2 rounded-xl text-sm font-bold transition-all min-h-[40px]">터치 확인 모드</button>
+            <button onclick="setBlankMode('test')" id="blank-mode-test" class="px-3.5 py-2 rounded-xl text-sm font-bold transition-all min-h-[40px]">선택 암기 테스트</button>
+          </div>
+        </div>
+
+        <!-- 단원 필터 -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterBlankUnit('all')" id="blank-unit-all" class="blank-unit-btn px-3.5 py-2 rounded-xl text-sm font-bold border transition-all min-h-[40px]">전체 (38)</button>
+          <button onclick="filterBlankUnit(2)" id="blank-unit-2" class="blank-unit-btn px-3.5 py-2 rounded-xl text-sm font-bold border transition-all min-h-[40px]">Ⅱ. 타인과의 관계</button>
+          <button onclick="filterBlankUnit(3)" id="blank-unit-3" class="blank-unit-btn px-3.5 py-2 rounded-xl text-sm font-bold border transition-all min-h-[40px]">Ⅲ. 사회·공동체</button>
+          <button onclick="filterBlankUnit(4)" id="blank-unit-4" class="blank-unit-btn px-3.5 py-2 rounded-xl text-sm font-bold border transition-all min-h-[40px]">Ⅳ. 자연과의 관계</button>
+        </div>
+
+        <!-- 플래시카드 모드 컨트롤 -->
+        <div id="blank-flash-controls" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
+          <p class="text-sm text-slate-500">빈칸을 터치하면 정답이 부드럽게 나타납니다.</p>
+          <div class="flex gap-2">
+            <button onclick="toggleAllBlanks(false)" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-sm font-bold text-slate-700 min-h-[40px]">🙈 전체 가리기</button>
+            <button onclick="toggleAllBlanks(true)" class="px-3.5 py-2 rounded-xl bg-[#F3EEFC] hover:bg-purple-100 text-sm font-bold text-[#7C3AED] min-h-[40px]">👀 전체 보기</button>
+          </div>
+        </div>
+
+        <!-- 테스트 모드 진도/통계 바 -->
+        <div id="blank-test-controls" class="hidden pt-2 border-t border-stone-100 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <div class="font-bold text-slate-700">
+              암기 완료: <span id="blank-correct-count" class="text-[#2A9D8F]">0</span> / <span id="blank-total-count">0</span>
+              (<span id="blank-percent" class="text-[#8B5CF6]">0%</span>)
+            </div>
+            <div class="flex gap-2">
+              <button onclick="startWrongBlanksOnly()" id="btn-retry-wrong-blanks" class="hidden px-3.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold min-h-[38px]">🔁 틀린 것만 다시 외우기</button>
+              <button onclick="resetBlankTest()" class="px-3.5 py-1.5 rounded-xl bg-stone-100 text-slate-700 text-xs font-bold min-h-[38px]">↺ 처음부터</button>
+            </div>
+          </div>
+          <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden">
+            <div id="blank-progress-bar" class="h-full bg-gradient-to-r from-[#E76F9A] via-[#4A90E2] to-[#2A9D8F] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 빈칸 카드 리스트 / 테스트 영역 -->
+      <div id="blank-list-container" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 연습 문제 (5지 선다형) ==================== -->
+    <section id="tab-practice" class="tab-section hidden animate-fade-in">
+      <!-- 단원 선택 & 진도 카드 -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200 shadow-sm mb-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-title text-xl text-slate-800 flex items-center gap-2">
+            <span>📝</span><span>단원별 연습 문제 (5지 선다형)</span>
+          </h2>
+          <button onclick="resetPracticeUnit()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-bold text-slate-600 min-h-[38px]">
+            ↺ 현재 단원 다시 풀기
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="selectPracticeUnit(2)" id="practice-unit-2" class="practice-unit-btn p-3 rounded-2xl border-2 text-center font-bold transition-all min-h-[58px]">
+            <div class="text-xs opacity-75">Ⅱ단원 (10문항)</div>
+            <div class="font-title text-sm sm:text-base">타인과의 관계</div>
+          </button>
+          <button onclick="selectPracticeUnit(3)" id="practice-unit-3" class="practice-unit-btn p-3 rounded-2xl border-2 text-center font-bold transition-all min-h-[58px]">
+            <div class="text-xs opacity-75">Ⅲ단원 (10문항)</div>
+            <div class="font-title text-sm sm:text-base">사회·공동체</div>
+          </button>
+          <button onclick="selectPracticeUnit(4)" id="practice-unit-4" class="practice-unit-btn p-3 rounded-2xl border-2 text-center font-bold transition-all min-h-[58px]">
+            <div class="text-xs opacity-75">Ⅳ단원 (8문항)</div>
+            <div class="font-title text-sm sm:text-base">자연과의 관계</div>
+          </button>
+        </div>
+
+        <!-- 단원별 학습 진도 및 정답률 -->
+        <div class="pt-2 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span id="practice-progress-text" class="font-bold text-slate-700">진도: 0 / 10 문제</span>
+          <span id="practice-accuracy-text" class="font-bold text-[#4A90E2]">정답률: 0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+          <div id="practice-progress-bar" class="h-full bg-[#4A90E2] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 문제 번호 칩 -->
+      <div id="practice-q-nav" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3"></div>
+
+      <!-- 현재 연습 문제 카드 -->
+      <div id="practice-question-card" class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm"></div>
+
+      <!-- 이전/다음 문제 버튼 -->
+      <div class="flex justify-between gap-3 mt-4">
+        <button onclick="movePracticeQ(-1)" id="btn-practice-prev" class="px-5 py-3 rounded-2xl bg-white border border-stone-200 font-bold text-slate-700 hover:bg-stone-50 shadow-xs min-h-[48px]">← 이전 문제</button>
+        <button onclick="movePracticeQ(1)" id="btn-practice-next" class="px-5 py-3 rounded-2xl bg-slate-800 text-white font-bold hover:bg-slate-700 shadow-xs min-h-[48px]">다음 문제 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 기말고사 실전 모의고사 (20문항) ==================== -->
+    <section id="tab-mock" class="tab-section hidden animate-fade-in">
+      <!-- 1) 시작 대기 화면 -->
+      <div id="mock-start-screen" class="bg-white rounded-3xl p-6 sm:p-8 border border-purple-200/80 shadow-sm text-center max-w-2xl mx-auto">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-[#F3EEFC] flex items-center justify-center text-3xl mb-4">🏆</div>
+        <h2 class="font-title text-2xl sm:text-3xl text-slate-800 mb-2">도덕2 기말고사 실전 모의고사</h2>
+        <p class="text-slate-600 mb-6">Ⅱ·Ⅲ·Ⅳ단원 전 범위에서 핵심 출제 포인트를 엄선한 5지 선다형 20문항입니다.</p>
+
+        <div class="grid grid-cols-3 gap-2.5 mb-6 text-left">
+          <div class="p-3.5 rounded-2xl bg-[#FDECF2] border border-pink-200/60">
+            <div class="text-xs font-bold text-[#E76F9A]">Ⅱ단원</div>
+            <div class="font-title text-lg text-slate-800">7문항</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#E8F4FD] border border-blue-200/60">
+            <div class="text-xs font-bold text-[#4A90E2]">Ⅲ단원</div>
+            <div class="font-title text-lg text-slate-800">8문항</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#E0F7F4] border border-teal-200/60">
+            <div class="text-xs font-bold text-[#2A9D8F]">Ⅳ단원</div>
+            <div class="font-title text-lg text-slate-800">5문항</div>
+          </div>
+        </div>
+
+        <div class="bg-stone-50 rounded-2xl p-4 mb-6 text-sm text-slate-700 space-y-2 text-left">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">⏱️ 제한 시간</span>
+            <span>25분 (일시정지 가능)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-bold">🎯 배점</span>
+            <span>문항당 5점 (총 100점 만점)</span>
+          </div>
+          <label class="flex items-center justify-between pt-2 border-t border-stone-200 cursor-pointer">
+            <span class="font-bold">🔀 문항 순서 섞기</span>
+            <input type="checkbox" id="mock-shuffle-toggle" class="w-5 h-5 accent-[#8B5CF6] rounded cursor-pointer" />
+          </label>
+        </div>
+
+        <button onclick="startMockExam(false)" class="w-full py-4 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-title text-xl shadow-md transition-transform active:scale-[0.99] min-h-[56px]">
+          모의고사 시작하기 🚀
+        </button>
+      </div>
+
+      <!-- 2) 시험 진행 화면 -->
+      <div id="mock-exam-screen" class="hidden space-y-4">
+        <!-- 상단 타이머 & 제출 바 -->
+        <div class="bg-white rounded-3xl p-4 border border-purple-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1.5 rounded-xl bg-[#F3EEFC] text-[#7C3AED] font-title text-base" id="mock-mode-badge">실전 모의고사</span>
+            <div class="flex items-center gap-1.5 font-title text-xl text-slate-800">
+              <span>⏱️</span>
+              <span id="mock-timer-display">25:00</span>
+            </div>
+            <button onclick="toggleMockTimer()" id="btn-mock-pause" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-bold text-slate-700 min-h-[36px]">일시정지</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold text-slate-600" id="mock-answered-count">0 / 20 풀음</span>
+            <button onclick="openSubmitModal()" class="px-4 py-2 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-bold text-sm shadow-xs min-h-[42px]">
+              답안 제출하기
+            </button>
+          </div>
+        </div>
+
+        <!-- 문항 번호 네비게이션 그리드 -->
+        <div class="bg-white rounded-3xl p-3.5 border border-stone-200 shadow-xs">
+          <div id="mock-q-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+        </div>
+
+        <!-- 현재 모의고사 문제 카드 -->
+        <div id="mock-question-card" class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm"></div>
+
+        <!-- 이전/다음 버튼 -->
+        <div class="flex justify-between gap-3">
+          <button onclick="moveMockQ(-1)" id="btn-mock-prev" class="px-5 py-3 rounded-2xl bg-white border border-stone-200 font-bold text-slate-700 min-h-[48px]">← 이전</button>
+          <button onclick="moveMockQ(1)" id="btn-mock-next" class="px-5 py-3 rounded-2xl bg-[#8B5CF6] text-white font-bold min-h-[48px]">다음 →</button>
+        </div>
+      </div>
+
+      <!-- 3) 결과 및 성취도 분석 화면 -->
+      <div id="mock-result-screen" class="hidden space-y-5">
+        <div class="bg-white rounded-3xl p-6 border border-purple-200 shadow-sm text-center">
+          <div class="text-sm font-bold text-[#8B5CF6] mb-1">기말고사 모의고사 결과</div>
+          <div class="font-title text-5xl text-slate-800 mb-2"><span id="mock-score-val">0</span><span class="text-2xl text-slate-500">점</span></div>
+          <p id="mock-grade-msg" class="text-slate-600 font-bold mb-5"></p>
+
+          <!-- 단원별 성취도 막대 그래프 -->
+          <div class="bg-stone-50 rounded-2xl p-4 text-left space-y-3 mb-5">
+            <h3 class="font-title text-base text-slate-700">📊 단원별 성취도 분석</h3>
+            <div id="mock-unit-bars" class="space-y-3"></div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button onclick="retryWrongMockQuestions()" id="btn-mock-retry-wrong" class="hidden px-5 py-3 rounded-2xl bg-[#E76F9A] hover:bg-pink-500 text-white font-bold shadow-xs min-h-[48px]">
+              🔁 틀린 문제만 다시 풀기
+            </button>
+            <button onclick="resetMockToStart()" class="px-5 py-3 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-bold shadow-xs min-h-[48px]">
+              🔄 새 모의고사 풀기
+            </button>
+          </div>
+        </div>
+
+        <!-- 오답 해설 필터 -->
+        <div class="flex items-center justify-between px-1">
+          <h3 class="font-title text-xl text-slate-800">📖 상세 해설</h3>
+          <div class="flex bg-white border border-stone-200 p-1 rounded-2xl gap-1">
+            <button onclick="filterMockReview('wrong')" id="mock-review-wrong" class="px-3.5 py-1.5 rounded-xl text-sm font-bold min-h-[38px]">오답만 보기</button>
+            <button onclick="filterMockReview('all')" id="mock-review-all" class="px-3.5 py-1.5 rounded-xl text-sm font-bold min-h-[38px]">전체 보기</button>
+          </div>
+        </div>
+
+        <div id="mock-review-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 모바일용 하단 고정 네비게이션 ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-[0_-4px_16px_rgba(0,0,0,0.05)] pb-safe">
+    <div class="grid grid-cols-4 gap-1 px-2 pt-1.5 pb-1">
+      <button onclick="switchTab('study')" data-tab="study" class="nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all min-h-[54px]">
+        <span class="text-xl leading-none mb-1">📖</span>
+        <span class="text-[0.7rem] font-bold">핵심정리</span>
+      </button>
+      <button onclick="switchTab('blank')" data-tab="blank" class="nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all min-h-[54px]">
+        <span class="text-xl leading-none mb-1">✏️</span>
+        <span class="text-[0.7rem] font-bold">빈칸암기</span>
+      </button>
+      <button onclick="switchTab('practice')" data-tab="practice" class="nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all min-h-[54px]">
+        <span class="text-xl leading-none mb-1">📝</span>
+        <span class="text-[0.7rem] font-bold">연습문제</span>
+      </button>
+      <button onclick="switchTab('mock')" data-tab="mock" class="nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all min-h-[54px]">
+        <span class="text-xl leading-none mb-1">🏆</span>
+        <span class="text-[0.7rem] font-bold">모의고사</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== 커스텀 모달 (alert/confirm 대체) ==================== -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-xl border border-stone-200 animate-fade-in">
+      <h3 id="modal-title" class="font-title text-xl text-slate-800 mb-2">안내</h3>
+      <p id="modal-message" class="text-slate-600 text-sm mb-6 leading-relaxed"></p>
+      <div class="flex gap-2.5 justify-end">
+        <button id="modal-cancel-btn" onclick="closeModal()" class="px-4 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 font-bold text-slate-700 text-sm min-h-[44px]">취소</button>
+        <button id="modal-confirm-btn" class="px-5 py-2.5 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] font-bold text-white text-sm min-h-[44px]">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JavaScript 애플리케이션 로직 ==================== -->
+  <script>
+    /* =====================================================================
+       1. 단원별 파스텔 테마 설정
+    ===================================================================== */
+    const UNIT_THEME = {
+      2: {
+        name: "Ⅱ. 타인과의 관계",
+        bg: "bg-[#FDECF2]",
+        border: "border-[#F5B8CE]",
+        text: "text-[#C84B78]",
+        accentBg: "bg-[#E76F9A]",
+        accentHex: "#E76F9A",
+        chipActive: "bg-[#E76F9A] text-white border-[#E76F9A]",
+        chipIdle: "bg-white text-slate-700 border-pink-200 hover:bg-[#FDECF2]"
+      },
+      3: {
+        name: "Ⅲ. 사회·공동체와의 관계",
+        bg: "bg-[#E8F4FD]",
+        border: "border-[#B5D8F7]",
+        text: "text-[#2B6CB0]",
+        accentBg: "bg-[#4A90E2]",
+        accentHex: "#4A90E2",
+        chipActive: "bg-[#4A90E2] text-white border-[#4A90E2]",
+        chipIdle: "bg-white text-slate-700 border-blue-200 hover:bg-[#E8F4FD]"
+      },
+      4: {
+        name: "Ⅳ. 자연과의 관계",
+        bg: "bg-[#E0F7F4]",
+        border: "border-[#A3DFD6]",
+        text: "text-[#1E7B70]",
+        accentBg: "bg-[#2A9D8F]",
+        accentHex: "#2A9D8F",
+        chipActive: "bg-[#2A9D8F] text-white border-[#2A9D8F]",
+        chipIdle: "bg-white text-slate-700 border-teal-200 hover:bg-[#E0F7F4]"
+      }
+    };
+
+    /* =====================================================================
+       2. 교과서 전 범위 학습 노트 데이터 (17개 소단원)
+    ===================================================================== */
+    const STUDY_CHAPTERS = [
+      /* -------------------- Ⅱ단원: 타인과의 관계 -------------------- */
+      {
+        id: "2-1-02", unit: 2, code: "Ⅱ-1-02",
+        title: "타인과 바람직한 관계 맺기",
+        goals: [
+          "타인과 공감하며 소통하는 태도를 지닐 수 있다.",
+          "타인을 존중하고 배려하는 태도를 지닐 수 있다.",
+          "타인에 대해 사랑을 봉사로 실천할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 관계적 존재로서의 인간",
+            points: [
+              "인간은 가족·학교·지역 사회·사이버 공간 등에서 다양한 관계를 맺으며 살아가는 '관계적 존재'이다.",
+              "동양: 유교는 인간관계 속 도리 실천을 강조하고, 불교는 모든 존재가 상호 의존하고 연결되어 있다고 본다.",
+              "서양: 아리스토텔레스는 인간에게 함께 살아가고자 하는 본성이 있다고 보았고, 그리스도교는 무조건적으로 베푸는 사랑을 강조한다."
+            ]
+          },
+          {
+            heading: "2. 공감하며 소통하기",
+            points: [
+              "공감: 타인의 생각과 감정을 상대방의 입장에서 느끼고 이해하여 반응하는 것.",
+              "경청: 상대방의 말을 귀 기울여 듣는 태도로, 자신의 입장을 내세우거나 평가하지 않고 상대방에게 집중해야 한다.",
+              "경청의 YES 법칙: You(상대에게 호기심을 갖고 집중), Excellent(있는 그대로 존중하고 비판·평가하지 않기), Space(편안하게 말할 분위기 만들기)."
+            ]
+          },
+          {
+            heading: "3. 존중과 배려, 그리고 사랑(봉사) 실천",
+            points: [
+              "존중과 배려: 타인을 자신처럼 소중한 존재로 여기고 입장을 먼저 생각해 도움을 주려는 마음. 바람직한 공동체를 만들고 자신의 인격을 성숙하게 한다.",
+              "사랑의 구체적 실천은 '봉사'를 통해 이루어지며, 타인의 고통에 공감하고 협력하는 자세가 필요하다.",
+              "봉사의 4가지 특성: 자발성(스스로 판단해 실천), 이타성(도움 대상자를 먼저 생각), 무대가성(대가 없이 비용도 스스로 부담), 지속성(일회성이 아닌 꾸준한 실천)."
+            ]
+          }
+        ],
+        cases: [
+          "🌹 《어린 왕자》: 여우가 말한 '길들인다'는 관계를 맺는다는 뜻이며, 많은 시간을 함께한 소중한 존재에 대해 끝까지 '책임'이 따른다.",
+          "🏠 오 남매와 이웃 주민: 항암 치료 중인 어머니를 대신해 이웃들이 반찬과 간병비, 경사로 설치를 도운 것은 존중과 배려로 바람직한 공동체를 이룬 사례다.",
+          "✉️ 《나미야 잡화점의 기적》: 진솔한 말과 따뜻한 위로가 타인의 삶을 변화시키는 소통의 힘을 보여 준다."
+        ],
+        summary: "인간은 서로 연결된 관계적 존재입니다. 타인과 바람직한 관계를 맺으려면 첫째, 평가하지 않고 집중하는 경청과 YES 법칙을 바탕으로 공감하며 소통해야 합니다. 둘째, 타인을 소중히 여기는 존중과 배려를 통해 공동체를 가꾸고 자신의 인격을 성숙시킬 수 있습니다. 셋째, 사랑은 자발성·이타성·무대가성·지속성을 지닌 봉사로 구체적으로 실천할 때 자신과 타인 모두 행복해질 수 있습니다."
+      },
+      {
+        id: "2-2-01", unit: 2, code: "Ⅱ-2-01",
+        title: "갈등의 평화적 해결",
+        goals: [
+          "갈등의 의미와 발생 원인을 설명할 수 있다.",
+          "갈등을 평화적으로 해결하는 방법과 자세를 제시할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 갈등의 의미와 발생 원인",
+            points: [
+              "갈등(葛藤: 칡 갈, 등나무 등): 칡과 등나무가 얽히듯 상대와 맞서 의견이 충돌하고 대립하는 상태.",
+              "갈등의 3가지 원인: ① 잘못된 의사소통(말·행동의 오해), ② 가치관과 생각의 차이(성장 환경 차이로 인한 다름 미인정), ③ 이해관계의 차이(한정된 자원과 이익·손해 대립).",
+              "갈등의 긍정적 측면: 갈등을 평화롭게 극복하는 과정에서 개인과 사회가 더욱 발전하고 성숙해질 수 있다."
+            ]
+          },
+          {
+            heading: "2. 대화로 갈등을 해결하는 3가지 방법",
+            points: [
+              "협상: 갈등 당사자들이 제삼자 없이 직접 대화를 통해 쟁점을 이해하고 합의하는 방법.",
+              "조정: 제삼자(조정자)가 개입하여 갈등 당사자들 스스로 해결책을 찾고 합의안을 도출하도록 돕는 방법.",
+              "중재: 제삼자(중재자)가 개입하여 중립적인 해결책을 직접 결정해 제시하면 당사자들이 이에 따르는 방법."
+            ]
+          },
+          {
+            heading: "3. 평화적 갈등 해결의 3가지 자세",
+            points: [
+              "존중과 협력의 자세: 경청하고 예절을 지키며 합의점을 찾기 위해 함께 노력한다.",
+              "역지사지와 관용의 자세: 상대방의 입장에서 생각해 보고 나와 다른 생각을 너그럽게 받아들인다.",
+              "합의된 결과를 수용하는 자세: 대화와 타협으로 합의한 사항은 자신의 의견과 다르더라도 신뢰를 위해 따른다."
+            ]
+          }
+        ],
+        cases: [
+          "🔥 톨스토이 《미움의 불씨》: 작은 말싸움을 대화로 풀지 않고 감정적으로 대응하다 결국 마을이 불타버린 이야기로, 갈등은 초기에 평화적으로 해결해야 함을 일깨워 준다.",
+          "🤝 또래 조정 6단계: ① 분쟁 해결 합의 → ② 각 당사자 입장 파악 → ③ 이해관계 확인 → ④ 모두가 만족할 대안 마련 → ⑤ 대안 평가 → ⑥ 합의 도출."
+        ],
+        summary: "갈등은 잘못된 의사소통, 가치관과 생각의 차이, 이해관계의 차이로 발생하지만 극복 과정에서 개인과 사회가 성숙해질 수 있습니다. 평화적 해결 방법 중 협상은 당사자들이 직접 대화하는 것이고, 조정은 제삼자가 당사자 스스로 합의하도록 돕는 것이며, 중재는 제삼자가 해결책을 결정해 제시하는 것입니다. 이때 존중과 협력, 역지사지와 관용, 합의된 결과 수용의 자세가 꼭 필요합니다."
+      },
+      {
+        id: "2-2-02", unit: 2, code: "Ⅱ-2-02",
+        title: "폭력의 원인과 문제점",
+        goals: [
+          "폭력의 다양한 유형과 발생 원인을 이해할 수 있다.",
+          "폭력으로 인한 심각한 문제점을 설명할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 폭력의 유형",
+            points: [
+              "가담 인원 기준: 개인적 폭력(한 사람) vs 집단적 폭력(두 사람 이상).",
+              "형태 기준: 직접적 폭력(신체적 폭력, 정서적·언어 폭력) vs 간접적·구조적 폭력(정치적 억압, 실업·빈곤, 사회적 차별 등 사회 구조나 관습에 의한 폭력).",
+              "방관도 폭력: 폭력을 알고도 일부러 외면하거나 모른 척 지켜보는 방관 역시 폭력에 해당한다."
+            ]
+          },
+          {
+            heading: "2. 폭력의 발생 원인",
+            points: [
+              "개인적 원인: 분노 조절 능력과 공감 능력의 부족, 힘의 불균형(강자가 약자에게 행사).",
+              "사회·문화적 원인: 대중 매체의 폭력성(폭력에 무감각해짐), 폭력을 용인하고 가볍게 여기거나 처벌이 약한 사회적 분위기."
+            ]
+          },
+          {
+            heading: "3. 폭력으로 인한 4가지 문제점",
+            points: [
+              "신체적·정신적 고통: 피해자는 신체 고통과 두려움에 시달리고, 가해자도 도덕적 비난과 법적 처벌을 받는다.",
+              "인격 훼손: 피해자가 정상적인 생활을 하기 어렵고 부정적 자아상을 형성하며 인간 권리가 침해된다.",
+              "폭력의 악순환: 폭력을 당한 상처로 인해 또 다른 폭력의 가해자가 되기도 한다.",
+              "사회의 무질서와 혼란 초래: 합리적 절차 대신 폭력을 쓰면 사회 질서가 무너진다."
+            ]
+          }
+        ],
+        cases: [
+          "🔺 평화학자 갈퉁(Galtung)의 폭력 삼각형: 눈으로 볼 수 있는 '직접적 폭력'(구타·테러)뿐만 아니라 눈에 보이지 않는 '구조적 폭력'(빈곤·불평등)과 '문화적 폭력'(폭력을 정당화하는 전통·신념)까지 모두 없어야 진정한 평화가 이루어진다.",
+          "🐻 곰 덫 우화(베르베르) & 영화 《4등》: 폭력에 폭력으로 맞서면 더 큰 반동으로 돌아오며(악순환), 코치의 체벌을 정당화하던 사회적 분위기와 엄마의 방관 모두 폭력이다."
+        ],
+        summary: "폭력은 개인적·집단적 폭력, 직접적·간접적(구조적) 폭력으로 나뉘며, 폭력을 모른 척하는 방관도 폭력입니다. 갈퉁은 눈에 보이는 직접적 폭력뿐 아니라 눈에 보이지 않는 구조적·문화적 폭력이 없어야 진정한 평화라고 강조했습니다. 폭력은 분노 조절·공감 능력 부족, 힘의 불균형, 대중 매체의 폭력성, 폭력을 용인하는 분위기 때문에 발생하며, 신체·정신적 고통, 인격 훼손, 폭력의 악순환, 사회 혼란을 초래합니다."
+      },
+      {
+        id: "2-2-03", unit: 2, code: "Ⅱ-2-03",
+        title: "폭력 상황 대처 방법",
+        goals: [
+          "폭력을 당했을 때와 목격했을 때의 올바른 대처 방법을 실천할 수 있다.",
+          "내면의 폭력적 충동과 분노를 다스리는 방법을 설명할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 내가 폭력을 당하게 되었다면?",
+            points: [
+              "자신의 의사를 명확하게 표현하기: 불쾌한 감정과 거절 의사를 분명히 드러내야 반복과 악화를 막을 수 있다.",
+              "주변 사람에게 알려 도움 받기: 숨기면 상황이 더욱 심각해지므로 부모님·선생님·친구에게 알린다.",
+              "외부 기관에 신고·상담하기: 긴급 범죄 경찰청(112), 학교 폭력 신고(117), 청소년 긴급 전화(1388), Wee 상담 등 적극 활용."
+            ]
+          },
+          {
+            heading: "2. 내 마음에 폭력적 충동·분노가 생긴다면?",
+            points: [
+              "반응 멈추고 감정 조절하기: 충동과 분노는 대부분 일시적이므로 심호흡, 숫자 세기, 글쓰기 등으로 잠시 멈추어 감정을 다스린다.",
+              "상대방 입장에 공감하고 결과 예측하기: 폭력적 표현이 상대에게 줄 고통과 뒤따를 결과를 예상해 본다."
+            ]
+          },
+          {
+            heading: "3. 폭력 상황을 목격한다면? (개인적·사회적 대처)",
+            points: [
+              "개인적 차원: 절대 방관하지 않고 피해자를 적극적으로 돕거나, 직접 나서기 어렵다면 주변 어른이나 경찰에 즉시 신고한다.",
+              "사회적 차원: 폭력을 엄격히 다루고 피해자를 보호하는 법률·제도 마련, 폭력을 용인하지 않는 평화로운 사회 문화 조성."
+            ]
+          }
+        ],
+        cases: [
+          "🦅 칭기즈 칸과 매: 갈증에 화가 나 물을 쏟은 매를 칼로 베고 나서야 샘물에 독사가 있음을 깨닫고 '화가 났을 때는 어떤 결정도 하지 말라'고 남겼다.",
+          "📱 폭력 방관자 동영상 유포 딜레마: 방관도 도덕적 비난 대상이지만, 당사자 동의 없는 영상 유포 역시 또 다른 폭력이자 법적 문제이므로 정당화될 수 없다."
+        ],
+        summary: "폭력을 당했을 때는 싫다는 의사를 명확하게 표현하고, 숨기지 말고 주변 사람이나 112·117·1388 등 외부 기관에 도움을 요청해야 합니다. 화가 날 때는 칭기즈 칸의 일화처럼 잠시 반응을 멈추고 감정을 조절하며 행동의 결과를 예측해야 합니다. 폭력을 목격했을 때는 방관하지 않고 피해자를 돕거나 신고하며, 사회적으로는 법률·제도 마련과 평화로운 문화 조성이 필요합니다."
+      },
+      {
+        id: "2-3-01", unit: 2, code: "Ⅱ-3-01",
+        title: "청소년기의 바람직한 성 윤리",
+        goals: [
+          "성이 지니는 세 가지 가치와 다양한 의미를 이해할 수 있다.",
+          "청소년기의 성 문제를 예방하는 바람직한 성 윤리를 실천할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 성이 지니는 가치와 다양한 의미",
+            points: [
+              "성의 3가지 가치: 생물학적 가치(종족 보존 본능), 쾌락적 가치(성적 욕구 충족과 즐거움), 인격적 가치(사랑·배려·공감을 바탕으로 인격 성숙과 인간다움 실현).",
+              "성의 3가지 의미: 생물학적 성(sex - 신체·생리적 차이), 사회·문화적 성(gender - 사회적으로 학습된 행동·태도), 성적인 것 전반(sexuality - 성적 관심·욕망·활동 포괄)."
+            ]
+          },
+          {
+            heading: "2. 청소년기의 성 문제",
+            points: [
+              "성폭력: 상대방의 의사에 반해 이루어지는 모든 신체적·정신적 성적 폭력(성폭행·성추행·성희롱·불법 촬영·음란 메시지 포함). 장난이나 고의가 아니었어도 상대가 성적 수치심을 느끼면 성폭력이다.",
+              "음란물 중독: 왜곡된 성 지식과 가치관을 심어 주고 일상생활과 학업을 방해한다.",
+              "청소년기 임신과 출산: 사회·경제적으로 준비되지 않은 상태에서 소중한 생명에 대한 책임을 다하기 어렵다."
+            ]
+          },
+          {
+            heading: "3. 청소년기의 바람직한 성 윤리 3가지",
+            points: [
+              "상대방의 인격 존중: 성을 돈이나 쾌락의 수단으로 여기는 '성 상품화'를 거부하고 그 자체로 소중히 대한다.",
+              "성의 자기 결정권 존중: 상대가 원치 않는 언행을 삼가고, 자신도 원치 않는 요구는 단호하게 거절한다.",
+              "자신의 행동에 대한 책임: 행동하기 전에 결과를 미리 예측하고 실제 발생한 결과에 책임을 다한다."
+            ]
+          }
+        ],
+        cases: [
+          "🚫 일상 속 성폭력 사례: 신체 부위 평가('복근 초콜릿 같다'), 거절했는데도 계속 고백 편지 쓰기, 탈의실 사진 동의 없이 SNS 올리기, 갑작스러운 음란 영상 묘사 모두 성폭력에 해당한다.",
+          "📺 미디어 속 성 상품화: 여성 스포츠 선수의 경기력보다 외모나 신체를 클로즈업하는 중계는 성을 수단시하는 성 상품화 문제이다."
+        ],
+        summary: "성은 생물학적·쾌락적·인격적 가치를 지니며, 생물학적 성(sex), 사회·문화적 성(gender), 성적인 것 전반(sexuality)의 의미를 가집니다. 성폭력은 고의가 없더라도 상대방의 의사에 반해 성적 수치심을 주면 해당합니다. 청소년기에는 상대방의 인격 존중과 성 상품화 반대, 성의 자기 결정권 존중, 그리고 자신의 행동에 대한 책임 의식을 갖추어야 합니다."
+      },
+      {
+        id: "2-3-02", unit: 2, code: "Ⅱ-3-02",
+        title: "성 편견의 문제와 해결 방안",
+        goals: [
+          "성에 대한 편견이 개인과 사회에 미치는 문제점을 설명할 수 있다.",
+          "성 편견 문제를 해결하기 위한 개인적·사회적 방안을 제시할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 성에 대한 편견의 3가지 문제점",
+            points: [
+              "인간존엄성 실현 방해 및 인권 침해: 성별을 이유로 차별하고 불평등하게 대우하는 것은 인간존엄성을 훼손한다.",
+              "개인의 능력 발휘 및 자아실현 방해: 개인의 성향과 능력을 발휘할 기회를 제한하여 좌절을 겪게 한다.",
+              "사회 통합 및 발전에 장애: 인재 활용이 막히고 사회 갈등·분열이 증가해 국가 경쟁력에 부정적 영향을 준다."
+            ]
+          },
+          {
+            heading: "2. 성 편견 문제의 해결 방안",
+            points: [
+              "성 역할 고정 관념에서 벗어나기: '여성다움·남성다움'의 틀을 깨고 성별과 무관하게 하고 싶고 잘하는 일을 선택한다.",
+              "성차별적 문화 개선하기: 대중 매체, 광고, 인터넷의 성차별적 요소를 비판적으로 점검하고 바로잡는다.",
+              "법과 제도 마련하기: 양성평등 기본법(모성뿐 아니라 부성의 권리 보장, 일·가정 양립), 육아 휴직 제도 등 법적 장치 보완.",
+              "성 인지 감수성 함양: 일상 속 성별에 따른 차별과 불균형을 민감하게 인식하고 성 평등을 실천하려는 태도."
+            ]
+          }
+        ],
+        cases: [
+          "🌍 인류학자 미드(Mead)의 뉴기니 세 부족: 아라페시족(남녀 모두 부드럽고 협동적), 먼더거머족(남녀 모두 경쟁적·공격적), 챔블리족(여성이 생계 담당·활달, 남성이 감정적·예술 집착) → 성 역할은 타고난 본질이 아니라 '사회·문화적 배경'에 따라 달라짐을 증명!",
+          "🎨 사진전 《안녕, 나의 핑크 블루》 & 여성 선장·남성 네일 아티스트: 색깔과 직업은 성별이 아닌 '나다움'으로 선택해야 한다."
+        ],
+        summary: "사회·문화적 성이 고정 관념으로 굳어지면 성 편견이 생기며, 이는 인간존엄성과 인권을 침해하고 개인의 자아실현과 사회 통합·발전을 방해합니다. 미드의 뉴기니 세 부족 연구처럼 성 역할은 사회·문화적으로 만들어진 것입니다. 이를 해결하려면 성 역할 고정 관념에서 벗어나고, 성차별적 문화를 개선하며, 양성평등 기본법 같은 법과 제도를 마련하고, 성 인지 감수성을 길러야 합니다."
+      },
+
+      /* -------------------- Ⅲ단원: 사회·공동체와의 관계 -------------------- */
+      {
+        id: "3-1-01", unit: 3, code: "Ⅲ-1-01",
+        title: "정의로운 사회의 모습",
+        goals: [
+          "정의의 의미와 정의의 여신상이 상징하는 바를 이해할 수 있다.",
+          "정의로운 사회의 세 가지 모습을 구체적으로 제시할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 정의의 의미와 상징",
+            points: [
+              "정의: 개인 간의 올바른 도리 또는 사회를 구성하고 유지하는 공정한 도리. 현대 사회에서는 주로 '공정성'과 밀접하다.",
+              "정의의 여신상(디케): 저울(엄정한 정의의 기준), 칼(법의 강제성), 눈을 가린 모습(편견 없이 모두에게 공정함)."
+            ]
+          },
+          {
+            heading: "2. 정의로운 사회의 3가지 모습",
+            points: [
+              "인간다운 삶이 보장되는 사회: 자유권(자유 침해받지 않을 권리), 평등권(부당하게 차별받지 않을 권리), 행복 추구권 등 기본적 권리가 차별 없이 보장된다.",
+              "공정한 분배가 이루어지는 사회: 사회적 이익과 부담을 공정하게 나누어 각자 자신의 몫을 정당하게 누린다.",
+              "공정한 처벌이 이루어지는 사회: 잘못에 대해 합리적인 기준에 따라 잘못한 만큼 적절한 처벌이 이루어진다."
+            ]
+          }
+        ],
+        cases: [
+          "🔥 19세기 영국 백린 성냥 공장 파업: 어린 노동자들의 인권과 안전을 지키기 위해 런던 시민들이 불매 운동과 기부로 연대해 백린 성냥 생산 금지를 이끌어 냈다.",
+          "✊ 넬슨 만델라 & 공자의 대동(大同) 사회: 만델라는 흑백 차별(아파르트헤이트)을 철폐했고, 공자는 유능한 이가 다스리고 노인·어린이·약자가 보살핌받는 대동 사회를 제시했다.",
+          "🎬 영화 《히든 피겨스》 & 《난장이가 쏘아 올린 작은 공》: 인종·성별 차별과 도시 빈민의 소외를 통해 사회 정의의 중요성을 깨닫게 한다."
+        ],
+        summary: "정의는 개인 간의 올바른 도리이자 사회를 유지하는 공정한 도리입니다. 정의의 여신상에서 저울은 엄정한 기준, 칼은 법의 강제성, 눈가리개는 공정함을 뜻합니다. 정의로운 사회는 첫째, 자유권·평등권·행복추구권이 지켜져 인간다운 삶이 보장되는 사회, 둘째, 공정한 분배가 이루어지는 사회, 셋째, 잘못한 만큼 공정한 처벌이 이루어지는 사회입니다."
+      },
+      {
+        id: "3-1-02", unit: 3, code: "Ⅲ-1-02",
+        title: "정의로운 사회 실현 노력",
+        goals: [
+          "정의로운 사회를 만들기 위한 분배·처벌의 원칙을 이해할 수 있다.",
+          "정의로운 사회 실현을 위한 구체적인 제도를 제시할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 공정한 분배의 원칙과 기준",
+            points: [
+              "분배적 정의의 4가지 기준: ① 절대적 평등(모두에게 동일하게), ② 능력(재능·잠재력이 뛰어난 사람에게), ③ 업적(기여한 정도에 따라), ④ 필요(도움이 필요한 사람에게).",
+              "각 기준마다 장단점이 있으므로 어느 하나만 고집하지 않고 '사회 구성원 간의 합의'로 적합한 기준을 찾아야 한다.",
+              "롤스(Rawls)의 정의의 원칙: 제1원칙(평등한 기본적 자유의 원칙 - 언론·종교 등 기본 자유 최우선 보장), 제2원칙(차등의 원칙 - 불평등이 생길 때 가장 어려운 사회적 약자에게 이익이 돌아가야 함)."
+            ]
+          },
+          {
+            heading: "2. 공정한 처벌의 원칙",
+            points: [
+              "응보주의: 범죄자가 스스로 잘못을 저질렀으므로 그 대가로 잘못에 상응하는 처벌을 부과해야 한다는 관점.",
+              "공리주의: 범죄 예방과 사회적 이익 증진이라는 효과를 고려해 처벌을 정당화하는 관점.",
+              "죄형법정주의: 법으로 정한 범죄에 대해서만 법으로 정한 수준과 방법에 따라 처벌하여 국가 권력 남용을 막는 원리."
+            ]
+          },
+          {
+            heading: "3. 정의로운 사회 실현을 위한 3가지 제도",
+            points: [
+              "경쟁 과정에서 실질적 기회를 보장하는 제도: 지역 균형 선발 제도, 장애인 의무 고용 제도, 수능 장애인 수험생 시간 연장 등.",
+              "최소한의 인간다운 삶을 보장하는 제도: 국민 기초 생활 보장법(경제적 지원), 의료 취약 지역 무료 진료 등.",
+              "잘못된 행위를 공정하게 처벌하는 제도: 삼심 제도(한 사건에 세 번 재판받을 기회를 주어 억울한 처벌 방지)."
+            ]
+          }
+        ],
+        cases: [
+          "🚓 영국 처칠 총리와 교통경찰: 총리의 차라도 신호를 어기면 벌금을 부과하고, 규정에 없으므로 승진 지시도 거절한 '예외 없는 법 적용' 사례.",
+          "⚖️ 촉법소년(만 10세 이상 14세 미만) 연령 하향 논쟁: 처벌의 공정성과 청소년 보호 사이에서 민주적 토론과 합의가 필요하다."
+        ],
+        summary: "정의로운 사회를 만들려면 절대적 평등·능력·업적·필요 중 사회적 합의로 공정한 분배 기준을 정해야 합니다. 롤스는 모든 사람의 평등한 기본적 자유와, 사회적 약자에게 이익이 돌아가는 차등의 원칙을 제시했습니다. 처벌에는 응보주의와 공리주의 관점이 있으며, 실질적 기회 보장 제도(지역 균형 선발·장애인 의무 고용), 최소한의 삶 보장 제도(국민 기초 생활 보장법), 공정한 처벌 제도(삼심 제도)가 필요합니다."
+      },
+      {
+        id: "3-2-01", unit: 3, code: "Ⅲ-2-01",
+        title: "국가와 시민의 윤리적 쟁점",
+        goals: [
+          "국가와 시민의 상호 의존적 관계를 설명할 수 있다.",
+          "국가와 시민 사이에서 발생하는 세 가지 윤리적 쟁점을 분석할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 국가와 시민의 삶",
+            points: [
+              "국가: 영토·국민·주권을 가진 집단으로, 법과 제도를 만들어 시민의 기본적 권리를 보장하는 삶의 터전.",
+              "시민: 권리와 의무를 가진 국가 구성원으로, 의무를 다해 국가 유지·발전에 이바지한다.",
+              "국가와 시민은 서로 영향을 주고받는 '상호 의존적 관계'이자 '운명 공동체'이다."
+            ]
+          },
+          {
+            heading: "2. 국가와 시민 사이의 3가지 윤리적 쟁점",
+            points: [
+              "① 공공의 안전 vs 개인의 사생활 보호: 범죄 예방용 지능형 CCTV, 순찰 로봇 도입 등이 안전을 높이지만 일상 감시와 개인 정보 침해 우려와 충돌.",
+              "② 부의 분배 문제(사회 불평등 해소 vs 개인 재산권 침해): 부유세 도입은 빈부 격차를 줄이는 목적이나, 이중 과세와 재산권 침해라는 반론과 대립.",
+              "③ 정의롭지 못한 법(법 준수 vs 시민 불복종): 법은 사회적 약속이므로 지켜야 하지만, 기본권과 공익을 심각하게 해치는 악법에는 불복종할 수 있다."
+            ]
+          },
+          {
+            heading: "3. 시민 불복종의 4가지 정당화 조건",
+            points: [
+              "① 목적의 정당성(사회 전체의 정의와 공익을 위한 것), ② 비폭력성(평화적인 방법), ③ 최후의 수단(합법적 수단이 모두 실패했을 때), ④ 처벌의 감수(위법 행위에 대한 법적 처벌을 기꺼이 수용)."
+            ]
+          }
+        ],
+        cases: [
+          "📜 뉘른베르크법(나치 유대인 차별법), 로자 파크스(미국 흑인 버스 타기 거부 운동), 소로(《시민 불복종》, 노예제와 전쟁에 반대해 인두세 납부 거부 및 감옥 수감), 간디(인도 비폭력 저항).",
+          "🤖 순찰 로봇 & 1998년 금모으기 운동: 국가는 안전과 사생활의 균형을 고민해야 하며, 위기 때 시민의 연대는 국가를 지킨다."
+        ],
+        summary: "국가와 시민은 상호 의존적 관계이자 운명 공동체입니다. 둘 사이에는 첫째, 지능형 CCTV나 순찰 로봇처럼 공공의 안전과 개인 사생활 보호가 충돌하는 쟁점, 둘째, 부유세처럼 사회 불평등 해소와 개인 재산권 침해가 대립하는 쟁점, 셋째, 정의롭지 못한 법에 대한 시민 불복종 쟁점이 발생합니다. 시민 불복종이 정당화되려면 목적의 정당성, 비폭력성, 최후의 수단, 처벌의 감수라는 4가지 조건을 모두 갖추어야 합니다."
+      },
+      {
+        id: "3-2-02", unit: 3, code: "Ⅲ-2-02",
+        title: "국가와 시민의 바람직한 관계와 역할",
+        goals: [
+          "국가와 시민의 바람직한 관계를 설명할 수 있다.",
+          "국가와 시민이 각각 수행해야 할 역할과 의무를 제시할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 국가와 시민의 바람직한 관계",
+            points: [
+              "소통과 협력의 관계: 국가는 시민의 의견을 경청하고, 시민은 공동체의 일에 적극적으로 참여한다.",
+              "상호 존중의 관계: 국가는 시민의 다양한 의견을 존중하고, 시민은 국가의 법과 정책을 존중한다."
+            ]
+          },
+          {
+            heading: "2. 바람직한 국가의 역할",
+            points: [
+              "시민의 생명과 안전 보호: 전쟁·테러·자연재해뿐 아니라 일상의 안전까지 지킨다.",
+              "시민의 인간다운 삶 보장: 권리와 복지를 보장하는 법·제도를 운영하고 사회적 약자를 보호한다."
+            ]
+          },
+          {
+            heading: "3. 바람직한 시민의 역할과 의무",
+            points: [
+              "국가 공동체 일에 적극 참여: 투표권 행사, 재난 극복 봉사, 시민 단체 활동, 정책 제안(국민 신문고 등).",
+              "공익과 사익의 조화: 사익만 앞세우지 않고 공익과 조화롭게 추구한다(공유지의 비극 예방).",
+              "국민의 4대 의무: 국방의 의무, 근로의 의무, 교육의 의무, 납세의 의무.",
+              "국가 의무 이행 근거: 동의론(국가 구성원이 되는 데 동의했으므로 복종) vs 혜택론(국가가 제공하는 공공재 등 혜택을 누리므로 복종)."
+            ]
+          }
+        ],
+        cases: [
+          "🌊 태안 앞바다 기름 유출 극복(123만 시민 자원봉사) & 수단 교민 구출 '프라미스 작전': 국가와 시민의 연대 및 시민 생명 보호의 대표 사례.",
+          "☕ 17세기 영국 커피 하우스('1페니 대학') & 중학생들의 폐의약품 수거함 제안: 시민의 자유로운 소통과 적극적 정책 참여가 민주주의를 발전시킨다."
+        ],
+        summary: "국가와 시민은 소통과 협력, 그리고 상호 존중의 관계를 이루어야 합니다. 국가는 프라미스 작전처럼 시민의 생명과 안전을 보호하고 사회적 약자를 포함한 모든 시민의 인간다운 삶을 보장해야 합니다. 시민은 투표·봉사·정책 제안 등 공동체 일에 적극 참여하고 공익과 사익을 조화롭게 추구하며, 국방·근로·교육·납세의 4대 의무를 다해야 합니다. 의무 이행의 근거로는 동의론과 혜택론이 있습니다."
+      },
+      {
+        id: "3-3-01", unit: 3, code: "Ⅲ-3-01",
+        title: "인류가 직면한 도덕 문제들",
+        goals: [
+          "빈곤과 기아, 기후 변화, 전쟁과 폭력 등 전 지구적 도덕 문제를 설명할 수 있다.",
+          "전 지구적 문제에 관심을 가져야 하는 이유를 제시할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 전 지구적 도덕 문제 3가지",
+            points: [
+              "① 빈곤과 기아: 열악한 환경, 자연재해, 불공정한 분배, 전쟁·전염병 등으로 발생. 생존 위협, 교육·의료 소외, 아동 노동 착취(카카오 농장 등)로 이어짐.",
+              "② 기후 변화: 폭우·가뭄·폭염·한파 등 기상 이변, 생물종 멸종, 사막화, 해수면 상승 → 삶의 터전을 잃은 '환경 난민' 발생.",
+              "③ 전쟁과 폭력: 영토 분쟁, 천연자원 확보, 인종·민족·종교 대립으로 발생. 무고한 희생과 난민 증가, 테러·핵무기로 전 세계적 공포 초래."
+            ]
+          },
+          {
+            heading: "2. 전 지구적 문제에 관심을 가져야 하는 3가지 이유",
+            points: [
+              "지구촌의 모든 사람이 서로 연결되어 있기 때문: 정치·경제·사회·문화적으로 긴밀히 연결되어 나의 소비가 지구 반대편에 영향을 미친다.",
+              "보편적 가치와 관련되어 있기 때문: 자유, 평등, 정의, 평화와 같은 보편적 가치를 모든 인류가 누릴 수 있어야 한다.",
+              "미래 세대에게도 영향을 주기 때문: 후손들이 건강하고 안전하게 살 수 있는 토대를 물려주어야 한다."
+            ]
+          }
+        ],
+        cases: [
+          "📱 콜탄의 저주 & 팜유('지구의 눈물'): 휴대 전화 속 콜탄 채굴을 위한 아동 노동·분쟁, 감자칩 속 팜유 생산을 위한 열대 우림 파괴는 지구촌이 하나로 연결되어 있음을 보여 준다.",
+          "🌊 투발루 외교 장관의 수중 연설 & 시리아 난민 아기 아일란 쿠르디: 기후 변화로 인한 해수면 상승과 전쟁의 비극을 전 세계에 알린 대표 사례."
+        ],
+        summary: "오늘날 인류는 빈곤과 기아, 기후 변화, 전쟁과 폭력이라는 전 지구적 도덕 문제에 직면해 있습니다. 빈곤은 아동 노동 같은 인권 침해로, 기후 변화는 투발루 같은 환경 난민 문제로, 전쟁은 무고한 희생으로 이어집니다. 우리가 이에 관심을 가져야 하는 이유는 지구촌이 콜탄이나 팜유 사례처럼 서로 연결되어 있고, 자유·평등·정의·평화라는 보편적 가치와 관련되며, 미래 세대에게도 큰 영향을 주기 때문입니다."
+      },
+      {
+        id: "3-3-02", unit: 3, code: "Ⅲ-3-02",
+        title: "세계 시민의 의미와 자세",
+        goals: [
+          "세계 시민의 의미를 이해할 수 있다.",
+          "전 지구적 문제 해결을 위한 세계 시민의 자세와 실천 방안을 제시할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 세계 시민의 의미",
+            points: [
+              "자신이 살고 있는 지역과 국가를 초월하여 '지구 공동체'의 일원으로서 전 지구적 도덕 문제를 자신의 문제로 여기고 해결하기 위해 노력하는 사람.",
+              "고대 그리스의 디오게네스는 '나는 세계의 시민이다'라며 편협한 구분을 넘어선 자유인을 강조했다."
+            ]
+          },
+          {
+            heading: "2. 세계 시민으로서 지녀야 할 자세",
+            points: [
+              "전 지구적 문제에 관심 가지기: 지구촌의 상호 연결성과 의존성을 이해하고 문제의 원인을 파악한다.",
+              "공감과 연대 의식 가지기: 역지사지의 자세로 고통받는 이들에게 공감하고, 모두의 문제로 여겨 함께 책임지려는 연대 의식을 갖는다.",
+              "문제 해결을 위한 적극적인 행동: 캠페인 참여, 자원 절약, 윤리적 소비 등 작은 실천을 지금 행동으로 옮긴다.",
+              "국가적·국제적 차원의 노력: 국가의 인도주의적 지원, 국제기구와 비정부 기구(NGO) 활동, 국제 협약 체결 및 이행."
+            ]
+          }
+        ],
+        cases: [
+          "🧒 크레이그 킬 버거 & 그레타 툰베리: 킬 버거는 아동 노동에 맞서 '어린이에게 자유를' 단체를 만들었고, 툰베리는 기후 위기 대응 시위와 저탄소 요트 이동으로 신념을 실천했다.",
+          "⛵ 울리히 벡(Beck)의 '세계 위험': 기후 변화·테러 같은 세계 위험 앞에서 인류는 '모두 한배를 탄 세계 시민'이므로 '지구적 책임 윤리'로 함께 해결해야 한다.",
+          "🎨 피카소의 《게르니카》 & 존 레논의 《이매진》: 예술로 전쟁 반대와 세계 평화의 세계 시민 의식을 표현했다."
+        ],
+        summary: "세계 시민은 지구 공동체의 일원으로서 전 지구적 도덕 문제를 자신의 문제로 여기고 해결하려는 사람입니다. 킬 버거와 그레타 툰베리, 울리히 벡의 '한배를 탄 세계 시민'처럼 우리는 전 지구적 문제에 관심을 갖고, 역지사지에 바탕을 둔 공감과 연대 의식을 지니며, 적극적인 행동에 나서야 합니다. 아울러 국가의 인도주의적 지원과 국제기구·비정부 기구(NGO)·국제 협약 등 공동 대처가 필요합니다."
+      },
+      {
+        id: "3-4-01", unit: 3, code: "Ⅲ-4-01",
+        title: "과학 기술의 유용성과 한계",
+        goals: [
+          "과학 기술이 우리 삶에 가져온 긍정적 변화를 설명할 수 있다.",
+          "유전자 변형, 인간 향상, 인공지능 기술의 윤리적 쟁점을 분석할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 과학 기술이 가져온 4가지 변화",
+            points: [
+              "① 물질적 풍요와 편리함(대량 생산, 노동력 절감, 여가 증가), ② 건강 증진과 생명 연장(질병 예방·치료), ③ 시공간의 초월(정보 통신·교통 발달), ④ 대중문화의 발달(정보의 직접 생산·공유)."
+            ]
+          },
+          {
+            heading: "2. 현대 과학 기술의 3가지 윤리적 쟁점",
+            points: [
+              "유전자 변형 기술(GMO): 장점(경제적 유용성, 소득 증대, 식량 위기 대응 - 황금 쌀, 빠른 성장 연어) vs 한계(안전성 미검증, 인체 건강 및 생태계 균형 파괴 우려).",
+              "생명 공학 인간 향상 기술: 장점(유전병·난치병 치료와 예방, 인간 능력 증진) vs 한계(인간존엄성 훼손, 예측 못 한 부작용, 일부만 혜택을 누려 사회적 불평등 심화).",
+              "인공지능(AI) 기술: 장점(편리함, 노동력·시간 절감, 빠르고 정확한 판단 지원) vs 한계(피해 발생 시 책임 소재 불분명, 편견 학습으로 인한 공정성·편향성 문제, 개인 정보 유출, 빅데이터 저작권 문제)."
+            ]
+          },
+          {
+            heading: "3. 인공지능(AI) 윤리 기본 원칙 3가지",
+            points: [
+              "① 인간존엄성 원칙(인간의 생명과 건강에 해가 되어서는 안 됨), ② 사회의 공공선 원칙(사회적 약자도 이용 가능, 인류 복지에 기여), ③ 기술의 합목적성 원칙(인류 삶에 필요한 도구라는 목적에 맞게 윤리적으로 개발·활용)."
+            ]
+          }
+        ],
+        cases: [
+          "⚖️ 인공지능 판사 & 채용 AI 편향성: 과거의 편견이 담긴 판례나 남성 중심 데이터를 학습하면 여성이나 유색 인종을 차별하는 공정성 문제가 발생한다.",
+          "👧 소설 《쌍둥이별》('구세주 아기'): 언니의 병을 고치기 위해 유전자를 골라 태어난 안나의 이야기는 맞춤형 아기가 인간존엄성을 훼손할 수 있음을 보여 준다."
+        ],
+        summary: "과학 기술은 물질적 풍요, 생명 연장, 시공간 초월, 대중문화 발달을 가져왔지만 윤리적 한계도 지닙니다. 유전자 변형(GMO)은 식량 위기 대응과 안전성·생태계 문제가, 인간 향상 기술은 질병 치료와 인간존엄성·불평등 심화가, 인공지능은 편리함과 책임·편향성(공정성)·개인정보·저작권 문제가 대립합니다. 따라서 인공지능은 인간존엄성, 사회의 공공선, 기술의 합목적성이라는 세 원칙을 지켜야 합니다."
+      },
+      {
+        id: "3-4-02", unit: 3, code: "Ⅲ-4-02",
+        title: "과학 기술의 바람직한 활용",
+        goals: [
+          "과학 기술 활용에 윤리적 책임이 필요한 이유를 설명할 수 있다.",
+          "과학 기술을 바람직하게 활용하기 위한 개인적·사회적 노력을 제시할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 과학 기술 활용에 책임이 필요한 2가지 이유",
+            points: [
+              "과학 기술의 파급력이 매우 크기 때문: 빠른 속도로 광범위하게 영향을 미쳐 오남용 시 수많은 사람에게 심각한 피해를 준다(예: 딥페이크 범죄·선거 악용).",
+              "과학 기술 결과의 예측 불가능성 때문: 기술이 복잡해져 좋은 의도로 개발했더라도 부작용을 미리 정확히 예측하기 어렵다."
+            ]
+          },
+          {
+            heading: "2. 과학 기술을 바람직하게 활용하기 위한 4가지 노력",
+            points: [
+              "① 인간존엄성과 인권 존중: 과학 기술자는 특정 집단 이익이 아닌 인류 전체 영향을 고려하고, 사용자도 타인의 권리를 침해하지 않는다.",
+              "② 인류의 복지 증진에 이바지: 사회 문제를 해결하고 기술의 혜택을 모든 사람과 고루 나눈다.",
+              "③ 미래 세대와 자연에 관한 책임 고려: 장기적으로 미래 세대와 생태계를 보호하는 방향으로 활용한다.",
+              "④ 법적·제도적 장치 마련: 보편적 가치 침해와 비윤리적 이윤 추구를 예방·처벌(예: 기술 영향 평가제 - 기술이 사회에 미칠 영향을 사전에 평가)."
+            ]
+          }
+        ],
+        cases: [
+          "💣 오펜하이머(원자 폭탄) & 하버(질소 비료와 독가스) & 니트로글리세린(폭약과 심장 응급 약): 같은 과학 기술도 활용 목적에 따라 인류를 살릴 수도, 파멸시킬 수도 있다.",
+          "💊 탈리도마이드(입덧 약 기형아 부작용) & 레이철 카슨 《침묵의 봄》(살충제 DDT의 생태계 파괴): 예측하지 못한 부작용의 무서움을 보여 준다.",
+          "🤖 로봇 공학자 데니스 홍: 시각 장애인용 자동차와 로봇 '다윈'의 기술을 무상으로 공개해 인류 행복과 공존을 실천했다."
+        ],
+        summary: "과학 기술은 파급력이 매우 크고 결과의 예측이 불가능하기 때문에 과학 기술자, 사용자, 사회 모두의 윤리적 책임이 필요합니다. 탈리도마이드, DDT, 원자 폭탄 사례에서 보듯 부작용을 경계해야 하며, 데니스 홍의 로봇 '다윈'처럼 인간존엄성과 인권 존중, 인류의 복지 증진, 미래 세대와 자연에 대한 책임 고려, 그리고 기술 영향 평가제 같은 법적·제도적 장치를 통해 바람직하게 활용해야 합니다."
+      },
+
+      /* -------------------- Ⅳ단원: 자연과의 관계 -------------------- */
+      {
+        id: "4-1-01", unit: 4, code: "Ⅳ-1-01",
+        title: "우리가 처한 환경 위기",
+        goals: [
+          "현대 사회의 대표적인 환경 문제와 그 심각성을 설명할 수 있다.",
+          "환경 위기가 발생하는 원인을 제시할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 대표적인 환경 문제",
+            points: [
+              "사막화와 열대림 파괴: 대규모 방목·경작으로 토지가 황폐화되고(식량 감소), 무분별한 벌목·개간으로 열대림이 사라져 생물 다양성이 감소한다.",
+              "대기 오염과 오존층 파괴: 화석 에너지 소비 증가로 산성비·미세 먼지가 악화되고, 오존층 파괴로 각종 질환과 농작물 수확량 감소가 발생한다.",
+              "해양 오염: 각종 쓰레기와 오폐수로 수질이 악화되고 해양 생태계가 파괴된다(쓰레기 섬, 해양 산성화)."
+            ]
+          },
+          {
+            heading: "2. 환경 문제를 '위기'로 받아들여야 하는 3가지 이유",
+            points: [
+              "① 자연의 자정 능력을 위협하는 수준이기 때문(스스로 회복·정화할 한계를 초과하면 영구 파괴).",
+              "② 전 지구적인 문제로 인류의 생존을 위협하기 때문.",
+              "③ 현세대뿐 아니라 미래 세대에까지 심각한 영향을 미치기 때문."
+            ]
+          },
+          {
+            heading: "3. 환경 위기의 3가지 원인",
+            points: [
+              "① 산업화: 대량의 에너지·자원 소비로 환경 오염과 자원 고갈 초래.",
+              "② 무분별한 개발: 환경을 고려하지 않고 경제적 이익만 앞세워 생태계 균형 파괴.",
+              "③ 물질주의적 소비 생활: 물질적 만족을 최고로 여기는 과소비(대량 생산 → 대량 소비 → 대량 폐기)."
+            ]
+          }
+        ],
+        cases: [
+          "👗 패스트 패션(Fast Fashion): 유행에 따라 옷을 빠르게 생산·소비·폐기하면서 막대한 온실가스와 섬유 폐기물, 미세 플라스틱을 배출하는 물질주의적 소비의 대표 사례.",
+          "⏰ 환경 위기 시계 & 아무것도 사지 않는 날(11월 26일): 자정(12시)은 인류 생존 불가능을 뜻하며, 소비 습관 성찰이 시급함을 보여 준다."
+        ],
+        summary: "자연은 인간 삶의 물질적·정신적 토대이지만 사막화, 열대림 파괴, 대기 오염과 오존층 파괴, 해양 오염으로 심각한 위기에 처해 있습니다. 이는 자연의 자정 능력을 위협하고, 전 지구적으로 인류를 위협하며, 미래 세대에까지 영향을 미치기 때문에 매우 심각합니다. 환경 위기는 산업화, 무분별한 개발, 그리고 패스트 패션으로 대표되는 물질주의적 소비 생활 때문에 발생했습니다."
+      },
+      {
+        id: "4-1-02", unit: 4, code: "Ⅳ-1-02",
+        title: "자연과 인간의 바람직한 관계",
+        goals: [
+          "자연을 바라보는 서양과 동양의 다양한 관점을 비교·설명할 수 있다.",
+          "자연과 인간의 바람직한 관계를 제시할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 서양의 자연관",
+            points: [
+              "인간 중심주의(대표: 베이컨): 자연의 '도구적 가치' 중시. 인간과 자연을 이분법적으로 나누고 자연을 인간의 필요를 위한 정복·수단으로 본다. → 삶의 풍요를 가져왔지만 지나치면 무분별한 개발과 환경 파괴 초래.",
+              "생태 중심주의(대표: 레오폴드의 대지 윤리): 자연의 '본래적 가치' 중시. 인간을 대지 공동체의 정복자가 아닌 평범한 구성원으로 보고 생태계 전체를 도덕적 고려 대상으로 삼는다. → 지나치면 인간의 모든 개발을 반대하는 한계."
+            ]
+          },
+          {
+            heading: "2. 동양의 자연관",
+            points: [
+              "유교: 자연과 인간은 서로 떼어 낼 수 없는 '상호 유기적 관계'이며, 공존하고 조화를 이루어야 한다.",
+              "불교: 모든 만물이 원인과 조건으로 연결된 '상호 의존적 관계'(연기 사상, 인드라망)이므로 모든 생명을 소중히 여겨야 한다.",
+              "도가: 인위적이지 않은 '있는 그대로의 자연'을 이상적으로 여기고, 인간도 자연의 일부로서 순리에 따라 조화를 이루어야 한다."
+            ]
+          },
+          {
+            heading: "3. 자연과 인간의 바람직한 관계",
+            points: [
+              "인간과 자연은 유기적으로 연결되어 있으므로 대립이나 지배가 아닌 '조화를 이루며 공존하는 관계'를 맺어야 한다.",
+              "환경적으로 건전하고 지속 가능한 발전: 미래 세대와 생태계를 위해 환경 보전과 경제 성장의 균형을 이루는 발전."
+            ]
+          }
+        ],
+        cases: [
+          "🏛️ 건축가 훈데르트바서: '인간은 자연에 잠시 들른 손님'이라는 신념으로 자연을 닮은 곡선과 나무가 어우러진 친환경 건축을 실천했다.",
+          "🌿 라코타족의 인사('안녕, 나의 친척들') & 조상들의 까치밥: 자연의 모든 존재를 하나의 공동체로 존중하는 자연관을 보여 준다."
+        ],
+        summary: "서양의 인간 중심주의(베이컨)는 자연의 도구적 가치를 중시해 정복 대상으로 보았고, 생태 중심주의(레오폴드의 대지 윤리)는 자연의 본래적 가치를 중시해 생태계 전체를 도덕적 고려 대상으로 보았습니다. 동양에서는 유교가 상호 유기적 관계와 조화를, 불교가 인드라망 연기 사상과 상호 의존적 생명 존중을, 도가가 있는 그대로의 자연과 순리를 강조했습니다. 결국 인간과 자연은 조화를 이루며 공존하는 관계를 맺어야 합니다."
+      },
+      {
+        id: "4-1-03", unit: 4, code: "Ⅳ-1-03",
+        title: "자연에 대한 윤리적 책임 실천",
+        goals: [
+          "생태 감수성의 의미를 알고 기를 수 있다.",
+          "환경친화적 생활(5R)과 사회적 활동을 실천할 수 있다."
+        ],
+        concepts: [
+          {
+            heading: "1. 한 걸음: 생태 감수성 가지기",
+            points: [
+              "생태 감수성: 자연에 대한 공감적 정서를 바탕으로 자연의 변화를 민감하게 지각하고, 자신의 삶과 자연의 연결성을 폭넓게 이해하는 능력.",
+              "주변의 작은 생명체를 관찰하고 경이로움과 아픔에 공감할 때 환경 보호 실천으로 이어진다."
+            ]
+          },
+          {
+            heading: "2. 두 걸음: 환경친화적 생활하기 (제로 웨이스트 5R)",
+            points: [
+              "환경친화적 생활: 환경 보전에 가치를 두고 생태계의 지속 가능성을 고려하며 일상에서 탄소 배출을 줄이는 생활 방식(대기 전력 차단, 텀블러·장바구니 사용, 도보·자전거 이용 등).",
+              "제로 웨이스트(쓰레기 배출을 0에 가깝게) 5R 실천: ① 거절하기(Reject - 불필요한 증정품·일회용품 거절), ② 줄이기(Reduce - 나눠 쓰고 대체품 찾기), ③ 재사용하기(Reuse - 다회용품 여러 번 쓰기), ④ 재활용하기(Recycle - 올바른 분리배출), ⑤ 썩히기(Rot - 자연적으로 분해되도록 돕기).",
+              "리사이클링(재활용: 소재를 녹여 새 소재로 환원) vs 업사이클링(새 활용: 버려진 물건에 새 디자인을 입혀 가치 높이기)."
+            ]
+          },
+          {
+            heading: "3. 세 걸음: 환경을 위한 사회적 활동에 참여하기",
+            points: [
+              "개인적 실천을 넘어 제품의 소비자로서 환경 문제를 유발하는 사회 모습과 기업의 과대 포장을 비판하고 개선을 요구한다.",
+              "예: 소비자들이 기업에 편지를 보내 '빨대 없는 우유·요구르트' 출시를 이끌어 낸 사례."
+            ]
+          }
+        ],
+        cases: [
+          "🐙 다큐멘터리 《나의 문어 선생님》: 1년간 문어를 관찰하며 자연과 교감하고 생명의 소중함과 소속감을 깨달은 생태 감수성의 사례.",
+          "🌳 39년간 혼자 나무를 심어 황폐한 섬을 숲으로 바꾼 인도 '파엥' & 대리석 광산 채굴을 멈춰 세운 '알레타 바운'."
+        ],
+        summary: "자연에 대한 윤리적 책임을 실천하려면 첫째, 자연에 공감하고 연결성을 이해하는 생태 감수성을 길러야 합니다. 둘째, 탄소 배출을 줄이고 제로 웨이스트 5R(거절하기·줄이기·재사용하기·재활용하기·썩히기)을 실천하는 환경친화적 생활을 해야 합니다. 셋째, 소비자로서 과대 포장이나 불필요한 빨대 부착 등 기업과 사회의 환경 문제를 비판하고 개선을 요구하는 사회적 활동에 참여해야 합니다."
+      }
+    ];
+
+    /* =====================================================================
+       3. 핵심 단어 빈칸 퀴즈 데이터 (총 38문항)
+    ===================================================================== */
+    const BLANK_QUIZZES = [
+      // Ⅱ단원 (13문항)
+      { id: 1, unit: 2, ch: "Ⅱ-1-02", sentence: "타인의 생각과 감정을 상대방의 입장에서 느끼고 이해하여 반응하는 것을 [BLANK](이)라고 한다.", answer: "공감", distractors: ["관용", "조정", "방관"] },
+      { id: 2, unit: 2, ch: "Ⅱ-1-02", sentence: "상대방의 말을 귀 기울여 듣고, 평가하지 않으며 상대에게 집중하는 자세는 [BLANK]이다.", answer: "경청", distractors: ["협상", "중재", "책임"] },
+      { id: 3, unit: 2, ch: "Ⅱ-1-02", sentence: "사랑의 구체적인 실천은 [BLANK]을/를 통해 이루어지며, 자발성·이타성·무대가성·지속성의 특성을 지닌다.", answer: "봉사", distractors: ["경쟁", "보상", "처벌"] },
+      { id: 4, unit: 2, ch: "Ⅱ-1-02", sentence: "[BLANK]에서는 모든 존재가 서로 의존하고 연결되어 있다고 보아 관계적 존재로서의 인간을 강조했다.", answer: "불교", distractors: ["베이컨", "응보주의", "인간 중심주의"] },
+      { id: 5, unit: 2, ch: "Ⅱ-2-01", sentence: "갈등 당사자들이 제삼자의 개입 없이 직접 대화를 통해 갈등을 해결하는 방법은 [BLANK]이다.", answer: "협상", distractors: ["조정", "중재", "방관"] },
+      { id: 6, unit: 2, ch: "Ⅱ-2-01", sentence: "제삼자가 개입하여 갈등 당사자들 스스로 해결책을 찾고 합의안을 도출하도록 돕는 방법은 [BLANK]이다.", answer: "조정", distractors: ["협상", "중재", "처벌"] },
+      { id: 7, unit: 2, ch: "Ⅱ-2-01", sentence: "제삼자가 중립적인 해결책을 직접 결정하여 제시하면 당사자들이 따르는 방법은 [BLANK]이다.", answer: "중재", distractors: ["협상", "조정", "타협"] },
+      { id: 8, unit: 2, ch: "Ⅱ-2-01", sentence: "갈등 상황에서 상대방의 입장에서 생각해 보는 자세는 [BLANK]이며, 다른 생각을 너그럽게 받아들이는 것은 관용이다.", answer: "역지사지", distractors: ["죄형법정주의", "인드라망", "자기 결정권"] },
+      { id: 9, unit: 2, ch: "Ⅱ-2-02", sentence: "정치적 억압, 빈곤, 사회적 차별 등 사회 구조나 관습으로 인해 발생하는 눈에 보이지 않는 폭력을 [BLANK] 폭력이라고 한다.", answer: "구조적", distractors: ["직접적", "신체적", "개인적"] },
+      { id: 10, unit: 2, ch: "Ⅱ-2-02", sentence: "폭력을 알고도 일부러 외면하거나 모른 척 곁에서 지켜보기만 하는 [BLANK]도 폭력에 해당한다.", answer: "방관", distractors: ["관용", "경청", "연대"] },
+      { id: 11, unit: 2, ch: "Ⅱ-2-03", sentence: "학교 폭력 신고 전화는 [BLANK]번이며, 청소년 긴급 전화는 1388번이다.", answer: "117", distractors: ["119", "114", "120"] },
+      { id: 12, unit: 2, ch: "Ⅱ-3-01", sentence: "외부의 강요 없이 스스로의 의지와 판단에 따라 자신의 성적 행동을 결정할 수 있는 권리를 성의 [BLANK](이)라고 한다.", answer: "자기 결정권", distractors: ["성 상품화", "생물학적 가치", "고정 관념"] },
+      { id: 13, unit: 2, ch: "Ⅱ-3-02", sentence: "일상생활 속에서 성별 간의 차이로 인한 차별과 불균형을 민감하게 인식하고 성 평등을 실천하려는 태도를 [BLANK](이)라고 한다.", answer: "성 인지 감수성", distractors: ["생태 감수성", "성 상품화", "문화적 폭력"] },
+
+      // Ⅲ단원 (16문항)
+      { id: 14, unit: 3, ch: "Ⅲ-1-01", sentence: "정의의 여신상이 들고 있는 저울은 엄정한 정의의 기준을, 칼은 법의 강제성을, [BLANK]은/는 모두에게 공정함을 의미한다.", answer: "눈을 가린 모습", distractors: ["왕관", "방패", "횃불"] },
+      { id: 15, unit: 3, ch: "Ⅲ-1-01", sentence: "공자가 제시한 이상 사회로, 유능한 이가 다스리고 노인과 약자가 보살핌을 받는 정의로운 사회는 [BLANK] 사회이다.", answer: "대동", distractors: ["계급", "경쟁", "산업"] },
+      { id: 16, unit: 3, ch: "Ⅲ-1-02", sentence: "분배적 정의의 기준 중 기여한 정도에 따라 분배하는 기준은 [BLANK]이며, 모두에게 똑같이 나누는 것은 절대적 평등이다.", answer: "업적", distractors: ["필요", "능력", "관용"] },
+      { id: 17, unit: 3, ch: "Ⅲ-1-02", sentence: "롤스는 사회적·경제적 불평등이 있다면 이익이 사회에서 가장 어려운 사람에게 돌아가야 한다는 [BLANK]의 원칙을 제시했다.", answer: "차등", distractors: ["절대적 평등", "응보", "혜택"] },
+      { id: 18, unit: 3, ch: "Ⅲ-1-02", sentence: "범죄자가 잘못을 저지른 대가로 그에 맞는 처벌을 받아야 한다는 관점은 [BLANK]이며, 범죄 예방 효과를 중시하는 관점은 공리주의이다.", answer: "응보주의", distractors: ["동의론", "생태 중심주의", "물질주의"] },
+      { id: 19, unit: 3, ch: "Ⅲ-1-02", sentence: "한 사건에 대해 세 번의 재판을 받을 수 있게 하여 억울한 처벌을 방지하는 제도는 [BLANK] 제도이다.", answer: "삼심", distractors: ["부유세", "지역 균형", "촉법소년"] },
+      { id: 20, unit: 3, ch: "Ⅲ-2-01", sentence: "일정액 이상의 자산을 보유한 사람에게 세금을 부과하는 [BLANK]는 사회 불평등 해소와 개인 재산권 침해 사이에 갈등을 일으킨다.", answer: "부유세", distractors: ["인두세", "관세", "소득세"] },
+      { id: 21, unit: 3, ch: "Ⅲ-2-01", sentence: "정의롭지 못한 법을 개정하기 위해 의도적으로 행하는 위법 행위인 [BLANK]은/는 목적의 정당성, 비폭력성, 최후의 수단, 처벌의 감수가 필요하다.", answer: "시민 불복종", distractors: ["삼심 제도", "죄형법정주의", "또래 조정"] },
+      { id: 22, unit: 3, ch: "Ⅲ-2-02", sentence: "우리나라 헌법에 명시된 국민의 4대 의무는 국방의 의무, 근로의 의무, 교육의 의무, 그리고 [BLANK]의 의무이다.", answer: "납세", distractors: ["투표", "봉사", "저축"] },
+      { id: 23, unit: 3, ch: "Ⅲ-2-02", sentence: "국가가 제공하는 공공재 등 여러 혜택을 누리므로 국가의 명령에 복종해야 한다는 입장은 [BLANK]이다.", answer: "혜택론", distractors: ["동의론", "응보주의", "공리주의"] },
+      { id: 24, unit: 3, ch: "Ⅲ-3-01", sentence: "기후 변화로 인한 해수면 상승이나 환경 파괴 때문에 삶의 터전을 떠나야 하는 사람들을 [BLANK](이)라고 한다.", answer: "환경 난민", distractors: ["세계 시민", "촉법소년", "사회적 약자"] },
+      { id: 25, unit: 3, ch: "Ⅲ-3-02", sentence: "자신이 사는 지역을 초월하여 지구 공동체의 일원으로서 전 지구적 문제를 해결하려 노력하는 사람을 [BLANK](이)라고 한다.", answer: "세계 시민", distractors: ["방관자", "조정자", "중재자"] },
+      { id: 26, unit: 3, ch: "Ⅲ-3-02", sentence: "사회 공동체 구성원이 함께 살아가야 함을 인식하고 어떤 일을 함께 책임지려는 마음을 [BLANK](이)라고 한다.", answer: "연대 의식", distractors: ["고정 관념", "이기주의", "물질주의"] },
+      { id: 27, unit: 3, ch: "Ⅲ-4-01", sentence: "우리나라 정부가 제시한 인공지능의 3대 기본 원칙은 인간존엄성 원칙, 사회의 공공선 원칙, 그리고 기술의 [BLANK] 원칙이다.", answer: "합목적성", distractors: ["효율성", "경제성", "경쟁성"] },
+      { id: 28, unit: 3, ch: "Ⅲ-4-02", sentence: "과학 기술 활용에 책임이 필요한 이유는 과학 기술의 [BLANK]이/가 매우 크고, 결과의 예측이 불가능하기 때문이다.", answer: "파급력", distractors: ["단순함", "저렴함", "일시성"] },
+      { id: 29, unit: 3, ch: "Ⅲ-4-02", sentence: "새로운 과학 기술이 사회 전반에 미치는 영향을 사전에 평가하여 부작용을 방지하는 제도는 [BLANK]이다.", answer: "기술 영향 평가제", distractors: ["삼심 제도", "양성평등 기본법", "국민 기초 생활 보장법"] },
+
+      // Ⅳ단원 (9문항)
+      { id: 30, unit: 4, ch: "Ⅳ-1-01", sentence: "자연 생태계가 오염된 물이나 공기 등을 스스로 정화하고 최초의 균형 상태로 복구하려는 능력을 [BLANK](이)라고 한다.", answer: "자정 능력", distractors: ["생태 감수성", "도구적 가치", "본래적 가치"] },
+      { id: 31, unit: 4, ch: "Ⅳ-1-01", sentence: "환경 위기의 3가지 원인은 산업화, 무분별한 개발, 그리고 패스트 패션으로 대표되는 [BLANK] 소비 생활이다.", answer: "물질주의적", distractors: ["환경친화적", "생태 중심적", "지속 가능한"] },
+      { id: 32, unit: 4, ch: "Ⅳ-1-02", sentence: "베이컨으로 대표되는 서양의 [BLANK]은/는 자연의 도구적 가치를 중시하여 자연을 정복해야 할 대상으로 보았다.", answer: "인간 중심주의", distractors: ["생태 중심주의", "대지 윤리", "도가 사상"] },
+      { id: 33, unit: 4, ch: "Ⅳ-1-02", sentence: "레오폴드는 인간을 대지 공동체의 평범한 구성원으로 보고 자연의 본래적 가치를 중시하는 [BLANK]을/를 주장했다.", answer: "대지 윤리", distractors: ["인간 중심주의", "죄형법정주의", "응보주의"] },
+      { id: 34, unit: 4, ch: "Ⅳ-1-02", sentence: "동양의 [BLANK]에서는 자연과 인간을 상호 유기적 관계로 보았고, 도가에서는 있는 그대로의 자연 순리를 강조했다.", answer: "유교", distractors: ["서양 근대", "공리주의", "물질주의"] },
+      { id: 35, unit: 4, ch: "Ⅳ-1-02", sentence: "불교에서 모든 만물이 그물의 구슬처럼 서로 연결되어 의존한다는 연기 사상을 상징하는 말은 [BLANK]이다.", answer: "인드라망", distractors: ["대동 사회", "디케", "아파르트헤이트"] },
+      { id: 36, unit: 4, ch: "Ⅳ-1-03", sentence: "자연에 대한 공감적 정서를 바탕으로 자연의 변화를 민감하게 지각하고 삶과 자연의 연결성을 이해하는 능력은 [BLANK]이다.", answer: "생태 감수성", distractors: ["성 인지 감수성", "연대 의식", "자정 능력"] },
+      { id: 37, unit: 4, ch: "Ⅳ-1-03", sentence: "쓰레기 배출을 0에 가깝게 줄이자는 [BLANK] 운동은 거절하기·줄이기·재사용하기·재활용하기·썩히기의 5R을 제시한다.", answer: "제로 웨이스트", distractors: ["패스트 패션", "공유지의 비극", "아무것도 사지 않는 날"] },
+      { id: 38, unit: 4, ch: "Ⅳ-1-03", sentence: "쓰고 남은 제품에 새로운 디자인을 불어넣어 가치를 높이는 '새 활용'을 [BLANK](이)라고 한다.", answer: "업사이클링", distractors: ["리사이클링", "딥페이크", "패스트 패션"] }
+    ];
+
+    /* =====================================================================
+       4. 단원별 연습 문제 (5지 선다형, 총 28문항)
+    ===================================================================== */
+    const PRACTICE_QUESTIONS = {
+      2: [
+        {
+          q: "다음 중 바람직한 '경청의 자세(YES 법칙 포함)'로 가장 적절하지 않은 것은?",
+          options: [
+            "상대방의 이야기에 호기심을 갖고 눈을 맞추며 집중한다.",
+            "상대방이 편안하게 말할 수 있는 부드러운 분위기를 만든다.",
+            "상대방의 말이 내 생각과 다르면 즉시 말을 끊고 옳고 그름을 평가한다.",
+            "\"아, 그렇구나.\"와 같은 적절한 추임새와 고갯짓으로 공감을 표현한다.",
+            "상대방을 있는 그대로 존중하며 비판적인 태도를 자제한다."
+          ],
+          answer: 2,
+          exp: "경청은 자신의 입장을 내세우거나 상대방을 비판·평가하지 않고 집중하여 듣는 자세입니다. 중간에 말을 끊거나 평가하는 것은 경청에 어긋납니다."
+        },
+        {
+          q: "사랑의 구체적 실천인 '봉사'의 4가지 특성과 그 설명이 바르게 연결된 것은?",
+          options: [
+            "자발성 - 학교 점수나 칭찬을 받기 위해 어쩔 수 없이 참여한다.",
+            "이타성 - 자신의 명예나 이익을 먼저 생각하며 활동한다.",
+            "무대가성 - 대가를 바라지 않고 필요한 경비도 스스로 부담한다.",
+            "지속성 - 연말에 딱 한 번만 참여하는 일회성 활동을 뜻한다.",
+            "의무성 - 법으로 강제되어 반드시 참여해야 한다."
+          ],
+          answer: 2,
+          exp: "봉사의 4가지 특성은 자발성(스스로 판단), 이타성(도움 대상자 우선), 무대가성(대가 없이 비용도 스스로 부담), 지속성(일정 기간 꾸준히 실천)입니다."
+        },
+        {
+          q: "동서양 사상에서 '관계적 존재로서의 인간'을 바라본 관점으로 옳지 않은 것은?",
+          options: [
+            "유교에서는 다양한 인간관계 속에서 도리를 실천할 것을 주장하였다.",
+            "불교에서는 모든 존재가 상호 의존하고 연결되어 있다고 보았다.",
+            "아리스토텔레스는 인간에게 함께 살아가고자 하는 본성이 있다고 하였다.",
+            "그리스도교에서는 무조건적으로 베푸는 사랑의 실천을 강조하였다.",
+            "인간은 타인의 도움 없이 완전히 홀로 살아갈 수 있는 독립적 존재이다."
+          ],
+          answer: 4,
+          exp: "인간은 태어나서 죽을 때까지 가족, 친구, 사회와 맺는 관계 속에서 도움을 주고받으며 살아가는 관계적 존재입니다."
+        },
+        {
+          q: "다음 대화로 갈등을 해결하는 방법 중 '조정'에 대한 설명으로 옳은 것은?",
+          options: [
+            "갈등 당사자들끼리 제삼자 없이 직접 만나 대화로 합의하는 것이다.",
+            "제삼자가 개입하여 갈등 당사자들 스스로 합의안을 도출하도록 돕는 것이다.",
+            "제삼자가 중립적인 해결책을 직접 결정해 제시하면 당사자들이 따르는 것이다.",
+            "갈등 상황 자체를 피하고 시간이 지나기를 기다리는 회피형 대처이다.",
+            "힘이 센 쪽의 주장을 일방적으로 관철시키는 경쟁형 해결 방법이다."
+          ],
+          answer: 1,
+          exp: "①은 협상, ②는 조정, ③은 중재에 대한 설명입니다. 조정자는 당사자들이 스스로 해결책을 찾도록 질문하고 돕는 역할을 합니다."
+        },
+        {
+          q: "쓰레기 매립지 유치를 둘러싸고 지역 주민들 사이에 다툼이 일어났다. 이 갈등의 주된 원인으로 가장 알맞은 것은?",
+          options: [
+            "잘못된 의사소통으로 인한 말의 오해",
+            "세대 간의 옷차림과 가치관 차이",
+            "한정된 자원과 이익·손해가 걸린 이해관계의 차이",
+            "상대방의 언어를 이해하지 못하는 문화 차이",
+            "친구의 선의를 오해한 감정적 불신"
+          ],
+          answer: 2,
+          exp: "편의·복지 시설 유치나 쓰레기 매립지 같은 기피 시설 반대 갈등은 이익과 손해가 얽혀 있는 '이해관계의 차이' 때문에 발생합니다."
+        },
+        {
+          q: "평화학자 갈퉁(Galtung)의 폭력 구분에 대한 설명으로 옳은 것은?",
+          options: [
+            "직접적 폭력은 눈에 보이지 않는 폭력이다.",
+            "빈곤, 부정부패, 사회 불평등은 구조적 폭력에 해당한다.",
+            "문화적 폭력은 폭력을 예방하고 평화를 지키는 전통을 뜻한다.",
+            "직접적 폭력만 사라지면 진정한 평화가 완전히 이루어진다.",
+            "폭력을 알고도 모른 척하는 방관은 폭력에 해당하지 않는다."
+          ],
+          answer: 1,
+          exp: "갈퉁에 따르면 직접적 폭력은 눈에 보이는 폭력이며, 구조적 폭력(빈곤·불평등)과 문화적 폭력(폭력을 정당화하는 신념·전통)은 눈에 보이지 않는 폭력입니다. 이 세 가지가 모두 없어야 진정한 평화입니다."
+        },
+        {
+          q: "다음 중 폭력이 발생하는 '사회·문화적 원인'에 해당하는 것만을 바르게 고른 것은?",
+          options: [
+            "분노 조절 능력 부족, 공감 능력 부족",
+            "힘의 불균형, 충동적 성격",
+            "대중 매체의 폭력성, 폭력을 용인하는 사회적 분위기",
+            "유전적 요인, 신체적 조건의 차이",
+            "개인의 자존감 저하, 수면 부족"
+          ],
+          answer: 2,
+          exp: "분노 조절·공감 능력 부족과 힘의 불균형은 개인적 원인이며, 대중 매체의 폭력성과 폭력을 용인하는 사회적 분위기는 사회·문화적 원인입니다."
+        },
+        {
+          q: "칭기즈 칸이 물을 쏟은 매를 칼로 쳐 죽인 뒤 샘물 속 독사를 발견하고 후회한 이야기가 주는 교훈으로 가장 적절한 것은?",
+          options: [
+            "폭력을 당했을 때는 같은 폭력으로 즉시 보복해야 한다.",
+            "화가 나고 충동이 일 때는 잠시 반응을 멈추고 감정을 조절해야 한다.",
+            "폭력 상황을 목격했을 때는 위험하므로 무조건 자리를 피해야 한다.",
+            "분노는 나쁜 감정이므로 애초에 화를 전혀 느끼지 않아야 한다.",
+            "동물은 인간을 위해 도구로만 이용되어야 한다."
+          ],
+          answer: 1,
+          exp: "분노 자체는 자연스러운 감정이지만, 일시적인 충동에 휩쓸리지 않고 잠시 반응을 멈추고 차분하게 감정을 조절해야 폭력을 예방할 수 있습니다."
+        },
+        {
+          q: "청소년기의 성폭력과 바람직한 성 윤리에 대한 설명으로 옳은 것은?",
+          options: [
+            "장난으로 한 행동이고 고의가 없었다면 상대가 성적 수치심을 느껴도 성폭력이 아니다.",
+            "성 상품화는 성의 인격적 가치를 높이는 바람직한 현상이다.",
+            "사귀는 사이라면 상대방이 싫어해도 신체 접촉을 요구할 수 있다.",
+            "성의 자기 결정권에 따라 원치 않는 성적 요구는 명확하게 거절할 수 있어야 한다.",
+            "성의 의미 중 '젠더(gender)'는 태어날 때 결정되는 생물학적 신체 차이를 뜻한다."
+          ],
+          answer: 3,
+          exp: "고의가 없더라도 상대의 의사에 반해 성적 수치심을 주면 성폭력입니다. 또한 젠더(gender)는 사회·문화적 성을 뜻하며, 성의 자기 결정권에 따라 원치 않는 요구는 단호히 거절해야 합니다."
+        },
+        {
+          q: "인류학자 미드(Mead)가 뉴기니의 세 부족(아라페시족·먼더거머족·챔블리족)을 연구하여 내린 결론으로 가장 알맞은 것은?",
+          options: [
+            "남성과 여성의 기질과 역할은 태어날 때부터 생물학적으로 고정되어 있다.",
+            "어느 사회에서나 남성은 공격적이고 여성은 순종적인 특성을 지닌다.",
+            "우리가 흔히 말하는 남성다움과 여성다움은 사회·문화적 배경에 따라 달라진다.",
+            "경제 활동을 여성이 담당하는 사회는 존재할 수 없다.",
+            "성 역할 고정 관념을 유지할수록 사회 통합과 국가 경쟁력이 높아진다."
+          ],
+          answer: 2,
+          exp: "미드는 세 부족의 서로 다른 남녀 기질과 역할을 통해 '남성적·여성적' 특성이 본질이 아니라 각 사회의 사회·문화적 배경에 따라 달라짐을 밝혔습니다."
+        }
+      ],
+      3: [
+        {
+          q: "정의의 여신상(디케)이 지닌 상징적 의미와 연결이 바르지 않은 것은?",
+          options: [
+            "저울 - 엄정한 정의의 기준",
+            "칼 - 법의 강제성",
+            "눈을 가린 모습 - 편견 없이 모두에게 공정함",
+            "정의의 핵심 가치 - 현대 사회에서 공정성과 밀접함",
+            "칼과 저울 - 힘이 센 사람에게 더 많은 이익을 주는 원칙"
+          ],
+          answer: 4,
+          exp: "정의의 여신상의 저울은 엄정한 정의의 기준, 칼은 법의 강제성, 눈을 가린 모습은 모두에게 공정함을 상징합니다."
+        },
+        {
+          q: "농구 대회 우승 상품권을 나누는 과정에서 학생들의 의견과 분배 기준이 바르게 연결된 것은?",
+          options: [
+            "슬기(모두 똑같이 나누자) - 필요에 따른 분배",
+            "민호(농구 실력이 가장 뛰어난 친구에게 주자) - 능력에 따른 분배",
+            "호수(골을 가장 많이 넣은 친구에게 주자) - 절대적 평등",
+            "수아(형편이 어려운 친구에게 주자) - 업적에 따른 분배",
+            "어느 한 가지 기준만이 항상 가장 정의로운 기준이다."
+          ],
+          answer: 1,
+          exp: "슬기는 절대적 평등, 민호는 능력, 호수는 업적, 수아는 필요에 따른 분배입니다. 각 기준의 장단점을 고려해 사회적 합의로 정해야 합니다."
+        },
+        {
+          q: "정치 철학자 롤스(Rawls)가 제시한 '정의의 원칙'에 대한 설명으로 옳은 것은?",
+          options: [
+            "경제적 이익을 위해서라면 개인의 기본적 자유를 제한해도 된다.",
+            "모든 사람에게 언론·종교의 자유 등 기본적 자유가 평등하게 보장되어야 한다.",
+            "사회적·경제적 불평등은 어떤 경우에도 절대 허용되어서는 안 된다.",
+            "차등의 원칙은 가장 능력이 뛰어난 사람에게 모든 이익을 몰아주는 원칙이다.",
+            "정의의 원칙은 사회의 강자들끼리 유리하게 정하는 것이 효율적이다."
+          ],
+          answer: 1,
+          exp: "롤스의 제1원칙은 평등한 기본적 자유의 보장이며, 제2원칙(차등의 원칙)은 불평등이 있다면 가장 어려운 사람에게 이익이 돌아가도록 해야 한다는 원칙입니다."
+        },
+        {
+          q: "정의로운 사회 실현을 위한 제도 중 '경쟁의 과정에서 실질적인 기회를 보장하는 제도'의 사례로 알맞은 것은?",
+          options: [
+            "삼심 제도",
+            "국민 기초 생활 보장법",
+            "장애인 의무 고용 제도 및 지역 균형 선발 제도",
+            "소득 차등 벌금제",
+            "기술 영향 평가제"
+          ],
+          answer: 2,
+          exp: "지역 균형 선발 제도, 장애인 의무 고용 제도, 수능 장애인 수험생 시간 연장 등은 불리한 조건을 가진 이에게 실질적 기회를 보장하는 제도입니다."
+        },
+        {
+          q: "다음 중 '시민 불복종'이 정당화되기 위한 4가지 조건에 해당하지 않는 것은?",
+          options: [
+            "목적의 정당성 - 사회 전체의 정의를 위한 것이어야 한다.",
+            "비폭력성 - 평화적인 방법으로 수행해야 한다.",
+            "최후의 수단 - 합법적인 수단으로 해결되지 않을 때 선택한다.",
+            "처벌의 감수 - 위법 행위에 대한 법적 처벌을 받아들여야 한다.",
+            "비밀성 - 발각되지 않도록 몰래 은밀하게 진행해야 한다."
+          ],
+          answer: 4,
+          exp: "시민 불복종은 목적의 정당성, 비폭력성, 최후의 수단, 처벌의 감수라는 4가지 조건을 충족해야 하며, 공개적으로 법의 부당함을 알립니다."
+        },
+        {
+          q: "국가와 시민의 바람직한 역할에 대한 설명으로 가장 적절하지 않은 것은?",
+          options: [
+            "국가는 전쟁·재난뿐만 아니라 일상의 안전에서도 시민의 생명을 보호해야 한다.",
+            "국가는 사회적 약자도 인간다운 삶을 영위하도록 복지 제도를 운영해야 한다.",
+            "시민은 투표권 행사, 봉사 활동, 정책 제안 등 공동체 일에 적극 참여해야 한다.",
+            "시민은 공익보다 자신의 사익을 언제나 최우선으로 추구해야 한다.",
+            "국가와 시민은 소통과 협력, 상호 존중의 관계를 이루어야 한다."
+          ],
+          answer: 3,
+          exp: "시민은 사익만 앞세우면 '공유지의 비극'처럼 공동체가 무너질 수 있으므로 공익과 사익을 조화롭게 추구해야 합니다."
+        },
+        {
+          q: "휴대 전화의 원료인 '콜탄' 채굴과 감자칩 속 '팜유' 생산 사례가 전 지구적 도덕 문제에 대해 주는 교훈은?",
+          options: [
+            "전 지구적 문제는 해당 개발도상국만의 책임이다.",
+            "우리의 일상적인 소비 생활이 지구 반대편의 인권과 환경 문제와 깊이 연결되어 있다.",
+            "경제 발전을 위해서는 열대 우림 파괴가 불가피하다.",
+            "스마트폰과 가공식품의 소비를 늘릴수록 빈곤이 저절로 해결된다.",
+            "전 지구적 문제는 현세대에만 영향을 미치고 미래 세대와는 무관하다."
+          ],
+          answer: 1,
+          exp: "콜탄과 팜유 사례는 지구촌의 모든 사람이 정치·경제·환경적으로 긴밀하게 연결되어 있음을 보여 줍니다."
+        },
+        {
+          q: "사회학자 울리히 벡(Beck)이 강조한 '세계 위험'과 세계 시민의 자세로 가장 알맞은 것은?",
+          options: [
+            "기후 변화나 테러 같은 위험은 개별 국가 혼자 힘으로 충분히 해결할 수 있다.",
+            "세계 시민은 자신이 속한 나라의 이익만 철저히 우선시해야 한다.",
+            "인류는 모두 한배를 탄 세계 위험 공동체이므로 지구적 책임 윤리로 연대해야 한다.",
+            "국제기구나 비정부 기구(NGO)의 활동은 불필요하므로 축소해야 한다.",
+            "다른 문화권 사람들의 고통에는 관심을 갖지 않는 것이 예의이다."
+          ],
+          answer: 2,
+          exp: "울리히 벡은 개별 국가가 해결할 수 없는 세계 위험 앞에서 인류가 '한배를 탄 세계 시민'으로서 지구적 책임 윤리를 바탕으로 연대해야 한다고 보았습니다."
+        },
+        {
+          q: "다음 중 '인공지능(AI) 기술'의 윤리적 한계로 교과서에서 지적한 내용이 아닌 것은?",
+          options: [
+            "인공지능의 판단으로 피해가 발생했을 때 책임 소재를 가리기 어렵다.",
+            "편견이 담긴 데이터를 학습해 차별적이고 편향된 결과를 낼 수 있다.",
+            "정보 수집 과정에서 개인 정보가 유출될 위험이 있다.",
+            "빅데이터를 학습해 만든 결과물의 저작권 분쟁이 발생할 수 있다.",
+            "인간의 노동력과 시간을 전혀 절감해 주지 못한다."
+          ],
+          answer: 4,
+          exp: "노동력과 시간 절감, 빠르고 정확한 정보 제공은 인공지능의 대표적인 장점(유용성)입니다."
+        },
+        {
+          q: "로봇 공학자 데니스 홍이 개발한 로봇 '다윈'의 기술을 무상으로 공개한 사례가 보여 주는 과학 기술 활용 자세는?",
+          options: [
+            "과학 기술은 기업의 이윤 극대화만을 목표로 개발해야 한다.",
+            "과학 기술은 인류의 행복과 복지 증진에 이바지하고 혜택을 고루 나누어야 한다.",
+            "과학 기술 자체에는 윤리적 책임이 전혀 없다.",
+            "과학 기술의 부작용은 미리 예측할 수 있으므로 책임질 필요가 없다.",
+            "첨단 기술은 소수의 특권층만 독점적으로 이용해야 한다."
+          ],
+          answer: 1,
+          exp: "데니스 홍은 과학 기술이 사람들에게 행복을 주고 사회를 이롭게 하며, 혜택을 많은 사람과 공유해야 한다는 바람직한 활용 자세를 실천했습니다."
+        }
+      ],
+      4: [
+        {
+          q: "환경 문제를 단순한 불편이 아니라 심각한 '위기'로 받아들여야 하는 이유로 옳지 않은 것은?",
+          options: [
+            "생태계가 스스로 오염을 정화하고 회복하는 자정 능력을 초과하고 있기 때문이다.",
+            "특정 국가만의 문제가 아니라 전 지구적으로 인류의 생존을 위협하기 때문이다.",
+            "현세대뿐만 아니라 미래 세대의 인간다운 삶까지 저해하기 때문이다.",
+            "환경 오염은 시간이 지나면 인간의 노력 없이도 자연히 완벽하게 사라지기 때문이다.",
+            "생물 다양성 감소와 기상 이변이 먹이사슬과 인류 식량까지 위협하기 때문이다."
+          ],
+          answer: 3,
+          exp: "자정 능력을 초과해 생태계 균형이 무너지면 다시 회복하기 어렵기 때문에 즉각적인 윤리적 책임과 실천이 필요합니다."
+        },
+        {
+          q: "유행에 따라 의류를 빠르게 대량 생산·소비·폐기하는 '패스트 패션'은 환경 위기의 어떤 원인과 가장 밀접한가?",
+          options: [
+            "자연의 자정 능력 증가",
+            "물질주의적 소비 생활",
+            "생태 중심주의의 확산",
+            "제로 웨이스트 운동",
+            "지속 가능한 발전"
+          ],
+          answer: 1,
+          exp: "패스트 패션은 물질적 만족과 유행을 위해 필요 이상으로 소비하고 버리는 '물질주의적 소비 생활'의 대표 사례입니다."
+        },
+        {
+          q: "서양의 자연관인 '인간 중심주의'와 '생태 중심주의'에 대한 비교로 옳은 것은?",
+          options: [
+            "베이컨은 생태 중심주의를 대표하는 사상가이다.",
+            "인간 중심주의는 자연의 본래적 가치를 중시한다.",
+            "생태 중심주의는 자연을 인간의 이익을 위한 수단(도구적 가치)으로 본다.",
+            "레오폴드의 대지 윤리는 인간을 대지 공동체의 평범한 구성원으로 본다.",
+            "생태 중심주의는 무분별한 자연 개발을 적극 장려한다."
+          ],
+          answer: 3,
+          exp: "베이컨은 인간 중심주의(도구적 가치), 레오폴드는 생태 중심주의(본래적 가치, 대지 윤리)의 대표 사상가입니다."
+        },
+        {
+          q: "동양의 자연관(유교·불교·도가)에 대한 설명으로 바르게 연결된 것은?",
+          options: [
+            "유교 - 인간과 자연을 정복과 지배의 대립 관계로 본다.",
+            "불교 - 인드라망 연기 사상을 바탕으로 모든 생명의 상호 의존성과 존중을 강조한다.",
+            "도가 - 자연을 인위적으로 개조하고 통제할수록 이상적이라고 본다.",
+            "유교 - 자연은 도구적 가치만 지닌다고 주장한다.",
+            "불교 - 인간만이 유일하게 소중한 생명체라고 본다."
+          ],
+          answer: 1,
+          exp: "유교는 상호 유기적 관계와 조화, 불교는 상호 의존적 관계(인드라망)와 생명 존중, 도가는 있는 그대로의 자연과 순리를 강조합니다."
+        },
+        {
+          q: "오스트리아 건축가 훈데르트바서의 신념과 '환경적으로 건전하고 지속 가능한 발전'이 공통으로 지향하는 자연과 인간의 관계는?",
+          options: [
+            "자연에 대한 인간의 일방적인 지배 관계",
+            "경제 성장을 완전히 중단하는 극단적 보존",
+            "인간과 자연이 조화를 이루며 함께 공존하는 관계",
+            "인간의 편의를 위해 자연을 무한정 개발하는 관계",
+            "자연과 인간을 철저히 분리하여 단절시키는 관계"
+          ],
+          answer: 2,
+          exp: "인간과 자연은 유기적으로 연결되어 있으므로 환경 보전과 경제 성장의 균형 속에서 조화를 이루며 공존해야 합니다."
+        },
+        {
+          q: "다큐멘터리 《나의 문어 선생님》에서 감독이 문어와 교감하며 자연의 소중함과 연결성을 깊이 깨달은 능력은 무엇인가?",
+          options: [
+            "성 인지 감수성",
+            "생태 감수성",
+            "분노 조절 능력",
+            "경제적 효율성",
+            "기술 영향 평가"
+          ],
+          answer: 1,
+          exp: "자연에 대한 공감적 정서를 바탕으로 자연의 변화를 민감하게 지각하고 삶과 자연의 연결성을 이해하는 능력을 '생태 감수성'이라고 합니다."
+        },
+        {
+          q: "제로 웨이스트 운동의 '5R' 실천 방법과 구체적 사례가 바르게 연결된 것은?",
+          options: [
+            "거절하기(Reject) - 물기 없이 음식물 쓰레기 버리기",
+            "줄이기(Reduce) - 배달 음식 주문 시 일회용 수저 거절하기",
+            "재사용하기(Reuse) - 일회용 컵 대신 텀블러와 손수건 들고 다니기",
+            "재활용하기(Recycle) - 버려진 옷을 새 디자인으로 리폼하기",
+            "썩히기(Rot) - 플라스틱 병의 라벨을 떼서 분리배출하기"
+          ],
+          answer: 2,
+          exp: "거절하기(일회용품 거절), 줄이기(대체 제품 찾기), 재사용하기(텀블러·다회용기), 재활용하기(분리배출), 썩히기(생분해 제품·음식물 퇴비화)입니다."
+        },
+        {
+          q: "소비자들이 기업에 편지를 보내 '빨대 없는 우유' 출시를 이끌어 낸 사례는 자연에 대한 윤리적 책임 실천 중 어디에 해당하는가?",
+          options: [
+            "환경을 위한 사회적 활동에 참여하기",
+            "인간 중심주의적 개발 촉진하기",
+            "물질주의적 소비 생활 확대하기",
+            "자연의 자정 능력에만 의존하기",
+            "생물 다양성 축소 운동하기"
+          ],
+          answer: 0,
+          exp: "소비자로서 환경 문제를 유발하는 기업과 사회의 모습을 비판하고 개선을 요구하는 것은 '환경을 위한 사회적 활동에 참여하기'에 해당합니다."
+        }
+      ]
+    };
+
+    /* =====================================================================
+       5. 기말고사 실전 모의고사 데이터 (20문항: Ⅱ단원 7, Ⅲ단원 8, Ⅳ단원 5)
+    ===================================================================== */
+    const MOCK_EXAM_QUESTIONS = [
+      // Ⅱ단원 (7문항)
+      {
+        id: "M1", unit: 2,
+        q: "다음 중 타인과 '공감하며 소통하는 자세'를 가장 잘 실천한 대화는?",
+        options: [
+          "\"네가 그렇게 예민하게 굴어서 친구들이 싫어하는 거야.\"",
+          "\"그깟 책 좀 빌려 간 걸 가지고 왜 그렇게 화를 내?\"",
+          "\"내가 네 책을 허락도 없이 함부로 꺼내 가서 기분이 몹시 상했나 보구나.\"",
+          "\"내 말부터 끝까지 듣고 얘기해. 넌 늘 네 입장만 생각해.\"",
+          "\"우리 사이에 꼭 말을 해야 하니? 너무 쪼잔하게 굴지 마.\""
+        ],
+        answer: 2,
+        exp: "상대방의 입장을 고려하여 말 속에 담긴 생각과 감정을 확인하고 표현해 줄 때 상대방은 존중받는다는 느낌을 받습니다."
+      },
+      {
+        id: "M2", unit: 2,
+        q: "《어린 왕자》에서 여우가 어린 왕자에게 \"너는 네가 길들인 것에 대해 언제까지나 책임이 있는 거야.\"라고 말한 의미로 가장 적절한 것은?",
+        options: [
+          "타인과 관계를 맺으면 귀찮은 일이 생기므로 관계를 피해야 한다.",
+          "많은 시간을 함께하며 소중한 관계를 맺은 존재에 대해서는 책임감을 가져야 한다.",
+          "눈에 보이는 외적인 조건이 뛰어난 친구만 사귀어야 한다.",
+          "상대방을 내 뜻대로 통제하고 지배하는 것이 진정한 우정이다.",
+          "한 번 다툰 관계는 회복할 수 없으므로 즉시 포기해야 한다."
+        ],
+        answer: 1,
+        exp: "'길들인다'는 관계를 맺는다는 뜻이며, 많은 시간을 들인 소중한 관계일수록 서로에 대한 책임이 따릅니다."
+      },
+      {
+        id: "M3", unit: 2,
+        q: "도덕 수행 평가에서 '배우' 역할을 두고 갈등하는 민지와 경수 사이에 또래 학생이 들어가 두 사람이 스스로 합의안을 찾도록 도왔다. 이 갈등 해결 방법은?",
+        options: [
+          "협상",
+          "조정",
+          "중재",
+          "회피",
+          "경쟁"
+        ],
+        answer: 1,
+        exp: "제삼자(또래 조정자)가 개입하여 갈등 당사자들 스스로 해결책을 찾고 합의안을 도출하도록 돕는 방법은 '조정'입니다."
+      },
+      {
+        id: "M4", unit: 2,
+        q: "다음 중 폭력의 문제점으로 거리가 먼 것은?",
+        options: [
+          "피해자에게 신체적 고통과 두려움으로 인한 정신적 고통을 준다.",
+          "피해자가 부정적 자아상을 형성하는 등 인격을 훼손한다.",
+          "폭력을 당한 사람이 또 다른 폭력의 가해자가 되는 악순환을 부른다.",
+          "갈등을 가장 빠르고 근본적으로 해결하여 사회 질서를 안정시킨다.",
+          "가해자 역시 도덕적 비난과 법적 처벌을 받게 된다."
+        ],
+        answer: 3,
+        exp: "폭력은 갈등을 근본적으로 해결하지 못하며 오히려 폭력의 악순환과 사회의 무질서 및 혼란을 초래합니다."
+      },
+      {
+        id: "M5", unit: 2,
+        q: "같은 반 친구로부터 지속적인 괴롭힘과 폭력을 당하고 있을 때의 대처 방법으로 가장 옳은 것은?",
+        options: [
+          "보복이 두려우므로 아무에게도 말하지 않고 끝까지 참는다.",
+          "똑같이 폭력으로 맞대응하여 상대방을 제압한다.",
+          "싫다는 의사를 명확히 표현하고, 부모님·선생님이나 117·1388 등에 도움을 요청한다.",
+          "친구들과 어울리기 위한 장난으로 여기고 그대로 받아들인다.",
+          "가해자의 비밀 영상을 동의 없이 SNS에 유포하여 복수한다."
+        ],
+        answer: 2,
+        exp: "폭력을 당했을 때는 의사를 명확히 표현하고, 숨기지 말고 주변 사람이나 경찰(112), 학교 폭력 신고(117), 청소년 상담(1388)에 도움을 요청해야 합니다."
+      },
+      {
+        id: "M6", unit: 2,
+        q: "성이 지니는 세 가지 가치 중 '사랑, 배려, 공감을 바탕으로 인격적 성숙을 이루며 인간다움을 실현해 주는 가치'는 무엇인가?",
+        options: [
+          "생물학적 가치",
+          "쾌락적 가치",
+          "인격적 가치",
+          "도구적 가치",
+          "경제적 가치"
+        ],
+        answer: 2,
+        exp: "성은 종족 보존의 생물학적 가치, 욕구 충족의 쾌락적 가치, 사랑·배려·공감을 통한 인격적 가치를 지닙니다."
+      },
+      {
+        id: "M7", unit: 2,
+        q: "구인 광고에 '남직원 구함(키 180cm 이상)', '포장 업무 일급 남 11만 원 / 여 9만 7천 원'과 같은 조건이 적혀 있다. 이러한 성 편견을 해결하기 위한 노력으로 적절하지 않은 것은?",
+        options: [
+          "성 역할에 대한 고정 관념에서 벗어나 능력과 적성으로 평가한다.",
+          "대중 매체와 광고 속 성차별적 요소를 점검하고 개선한다.",
+          "양성평등 기본법과 육아 휴직 등 법적·제도적 장치를 보완한다.",
+          "일상 속 성차별을 민감하게 인식하는 성 인지 감수성을 기른다.",
+          "남성다움과 여성다움에 맞는 직업을 법으로 명확히 구분해 둔다."
+        ],
+        answer: 4,
+        exp: "성별에 따라 직업을 구분하는 것은 성 역할 고정 관념을 강화하여 개인의 자아실현과 인권을 침해합니다."
+      },
+
+      // Ⅲ단원 (8문항)
+      {
+        id: "M8", unit: 3,
+        q: "다음 중 정의로운 사회에서 모든 구성원이 차별 없이 보장받아야 할 '기본적 권리'에 해당하는 것들로만 묶인 것은?",
+        options: [
+          "자유권, 평등권, 행복 추구권",
+          "특권, 독점권, 지배권",
+          "국방의 의무, 납세의 의무, 근로의 의무",
+          "성 상품화, 사생활 침해, 재산권 침해",
+          "절대적 평등, 응보주의, 공리주의"
+        ],
+        answer: 0,
+        exp: "인간다운 삶을 누리기 위한 기본적 권리에는 자유권, 평등권, 행복 추구권 등이 있습니다."
+      },
+      {
+        id: "M9", unit: 3,
+        q: "법에 따른 처벌을 정당화하는 관점 중 '범죄 예방 등의 효과를 생각해 사회적 이익을 증진한다는 점에서 처벌이 정당화된다'고 보는 입장은?",
+        options: [
+          "응보주의",
+          "공리주의",
+          "생태 중심주의",
+          "동의론",
+          "인간 중심주의"
+        ],
+        answer: 1,
+        exp: "잘못에 대한 대가로서 처벌을 강조하는 것은 응보주의, 범죄 예방과 사회적 이익 증진 효과를 강조하는 것은 공리주의입니다."
+      },
+      {
+        id: "M10", unit: 3,
+        q: "생활이 어려운 사람들에게 경제적 지원을 제공해 '최소한의 인간다운 삶을 보장하는 제도'의 대표적인 사례는?",
+        options: [
+          "삼심 제도",
+          "국민 기초 생활 보장법",
+          "죄형법정주의",
+          "기술 영향 평가제",
+          "뉘른베르크법"
+        ],
+        answer: 1,
+        exp: "국민 기초 생활 보장법은 경쟁의 결과를 고려해 어려운 구성원에게도 최소한의 인간다운 삶을 보장하는 제도입니다."
+      },
+      {
+        id: "M11", unit: 3,
+        q: "주택가에 범죄 예방을 위해 '지능형 CCTV'나 '순찰 로봇'을 도입하는 문제에서 대립하는 두 가지 가치는 무엇인가?",
+        options: [
+          "사회 불평등 해소 vs 개인의 재산권 보호",
+          "공공의 안전 vs 개인의 사생활 보호",
+          "법의 준수 vs 시민 불복종",
+          "경제 성장 vs 자연 보전",
+          "생물학적 가치 vs 쾌락적 가치"
+        ],
+        answer: 1,
+        exp: "지능형 CCTV와 순찰 로봇 도입은 '공공의 안전'과 '개인의 사생활 보호'라는 가치가 대립하는 윤리적 쟁점입니다."
+      },
+      {
+        id: "M12", unit: 3,
+        q: "19세기 미국의 소로(Thoreau)가 노예 제도와 멕시코 전쟁에 반대하며 인두세 납부를 거부하고 감옥에 수감된 사건은 무엇의 대표 사례인가?",
+        options: [
+          "죄형법정주의",
+          "시민 불복종",
+          "또래 조정",
+          "부유세 도입",
+          "혜택론"
+        ],
+        answer: 1,
+        exp: "소로는 정의롭지 못한 법과 정부 정책에 양심에 따라 비폭력적으로 저항하고 처벌을 감수한 '시민 불복종'의 대표 인물입니다."
+      },
+      {
+        id: "M13", unit: 3,
+        q: "다음 중 우리나라 헌법이 규정한 '국민의 4대 의무'에 포함되지 않는 것은?",
+        options: [
+          "국방의 의무",
+          "근로의 의무",
+          "교육의 의무",
+          "납세의 의무",
+          "기부의 의무"
+        ],
+        answer: 4,
+        exp: "국민의 4대 의무는 국방·근로·교육·납세의 의무입니다. 기부는 자발적인 나눔과 봉사의 영역입니다."
+      },
+      {
+        id: "M14", unit: 3,
+        q: "기후 변화와 해수면 상승으로 국토가 가라앉고 있어 수중 연설을 통해 전 세계의 관심을 호소한 섬나라는 어디인가?",
+        options: [
+          "투발루",
+          "스웨덴",
+          "독일",
+          "브라질",
+          "캐나다"
+        ],
+        answer: 0,
+        exp: "남태평양의 저지대 섬나라 투발루 외교 장관은 바닷물 속에서 연설하며 기후 변화와 환경 난민 문제의 심각성을 알렸습니다."
+      },
+      {
+        id: "M15", unit: 3,
+        q: "살충제 DDT의 생태계 파괴 위험성을 다룬 레이철 카슨의 《침묵의 봄》과 입덧 약 '탈리도마이드' 사건이 과학 기술 활용에 책임이 필요한 이유로 시사하는 바는?",
+        options: [
+          "과학 기술은 언제나 긍정적인 결과만 가져온다.",
+          "과학 기술은 결과의 예측 불가능성과 부작용 위험이 크다.",
+          "과학 기술의 책임은 오직 일반 사용자에게만 있다.",
+          "모든 과학 기술 연구를 즉시 중단해야 한다.",
+          "경제적 이익이 크다면 안전성 검증은 생략해도 된다."
+        ],
+        answer: 1,
+        exp: "DDT와 탈리도마이드는 좋은 목적의 기술이라도 부작용을 정확히 예측하기 어렵다는 '결과의 예측 불가능성'을 보여 줍니다."
+      },
+
+      // Ⅳ단원 (5문항)
+      {
+        id: "M16", unit: 4,
+        q: "다음 중 환경 문제를 심각한 위기로 받아들여야 하는 이유로, 생태계가 오염된 물이나 공기를 스스로 정화하고 균형을 회복하는 능력을 뜻하는 용어는?",
+        options: [
+          "자정 능력",
+          "생태 감수성",
+          "연대 의식",
+          "자기 결정권",
+          "합목적성"
+        ],
+        answer: 0,
+        exp: "오염 물질 배출이 생태계의 '자정 능력'을 초과하면 환경이 다시 회복할 수 없는 위기에 빠지게 됩니다."
+      },
+      {
+        id: "M17", unit: 4,
+        q: "\"자연은 인간을 위해 존재해. 자연을 탐구해서 지배해야지.\"라고 주장한 사상가와 그 자연관이 바르게 짝지어진 것은?",
+        options: [
+          "레오폴드 - 생태 중심주의",
+          "베이컨 - 인간 중심주의",
+          "공자 - 유교 자연관",
+          "롤스 - 차등의 원칙",
+          "울리히 벡 - 세계 위험"
+        ],
+        answer: 1,
+        exp: "베이컨은 자연의 도구적 가치를 중시하며 자연을 정복의 대상으로 본 '인간 중심주의'의 대표 사상가입니다."
+      },
+      {
+        id: "M18", unit: 4,
+        q: "동양의 자연관 중 '인위적이지 않은 있는 그대로의 자연 상태를 이상적으로 여기고, 인간도 자연의 일부로서 순리에 따라 조화를 이루며 살아야 한다'고 강조한 사상은?",
+        options: [
+          "유교",
+          "불교",
+          "도가",
+          "그리스도교",
+          "응보주의"
+        ],
+        answer: 2,
+        exp: "도가는 있는 그대로의 자연을 이상적으로 여기며 순리에 따라 조화를 이루는 삶을 강조합니다."
+      },
+      {
+        id: "M19", unit: 4,
+        q: "제로 웨이스트 운동의 '5R'에 해당하지 않는 것은?",
+        options: [
+          "거절하기(Reject)",
+          "줄이기(Reduce)",
+          "재사용하기(Reuse)",
+          "재활용하기(Recycle)",
+          "대량 구매하기(Rebuy)"
+        ],
+        answer: 4,
+        exp: "제로 웨이스트 5R은 거절하기(Reject), 줄이기(Reduce), 재사용하기(Reuse), 재활용하기(Recycle), 썩히기(Rot)입니다."
+      },
+      {
+        id: "M20", unit: 4,
+        q: "트럭용 방수포나 고장 난 우산, 폐타이어처럼 쓸모가 사라진 물건에 새로운 디자인을 불어넣어 더 가치 있는 제품으로 바꾸는 활동을 무엇이라고 하는가?",
+        options: [
+          "패스트 패션",
+          "업사이클링(새 활용)",
+          "방목과 개간",
+          "대기 전력",
+          "해양 산성화"
+        ],
+        answer: 1,
+        exp: "소재를 녹여 재처리하는 리사이클링(재활용)과 달리, 쓰고 남은 제품에 새 디자인을 입혀 가치를 높이는 것을 업사이클링(새 활용)이라고 합니다."
+      }
+    ];
+
+    /* =====================================================================
+       6. 앱 상태 관리 (State)
+    ===================================================================== */
+    const state = {
+      activeTab: 'study',
+      fontSize: 'normal',
+
+      // Tab 1: Study & TTS
+      studyUnit: 2,
+      studyChapterId: '2-1-02',
+      ttsSpeed: 1.0,
+      ttsPlaying: false,
+      ttsPaused: false,
+      ttsQueue: [],
+      ttsIndex: 0,
+
+      // Tab 2: Blank Quiz
+      blankMode: 'flash', // 'flash' | 'test'
+      blankUnit: 'all',
+      blankRevealed: {},
+      blankTestAnswers: {}, // { id: { selected, correct } }
+      blankWrongOnly: false,
+
+      // Tab 3: Practice
+      practiceUnit: 2,
+      practiceIdx: { 2: 0, 3: 0, 4: 0 },
+      practiceAnswers: { 2: {}, 3: {}, 4: {} },
+
+      // Tab 4: Mock Exam
+      mockActive: false,
+      mockQuestions: [],
+      mockAnswers: {},
+      mockCurrentIdx: 0,
+      mockTimeLeft: 25 * 60,
+      mockTimerId: null,
+      mockPaused: false,
+      mockSubmitted: false,
+      mockReviewFilter: 'wrong',
+      mockIsRetryMode: false
+    };
+
+    const CIRCLED = ['①', '②', '③', '④', '⑤'];
+
+    /* =====================================================================
+       7. 초기화 및 공통 유틸리티 (폰트 크기, 탭 전환, 커스텀 모달)
+    ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      setFontSize('normal');
+      switchTab('study');
+      selectStudyUnit(2);
+      renderBlankSection();
+      selectPracticeUnit(2);
+      setTTSSpeed(1.0);
+
+      // 브라우저 TTS 지원 여부 확인
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('tts-unsupported').classList.remove('hidden');
+      }
+    });
+
+    function setFontSize(sizeKey) {
+      state.fontSize = sizeKey;
+      const map = { normal: '17px', large: '20px', xlarge: '23px' };
+      document.documentElement.style.setProperty('--app-font-size', map[sizeKey]);
+
+      const btnIds = { normal: 'font-sm', large: 'font-md', xlarge: 'font-lg' };
+      Object.entries(btnIds).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (k === sizeKey) {
+          el.className = 'font-size-btn px-2.5 py-1.5 rounded-xl text-[0.78rem] font-bold transition-all min-h-[36px] bg-slate-800 text-white shadow-xs';
+        } else {
+          el.className = 'font-size-btn px-2.5 py-1.5 rounded-xl text-[0.78rem] font-bold transition-all min-h-[36px] text-slate-600 hover:bg-stone-100';
+        }
+      });
+    }
+
+    function switchTab(tabName) {
+      stopTTS();
+      state.activeTab = tabName;
+
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      // 데스크톱 탭 스타일
+      document.querySelectorAll('.nav-tab-desktop').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? 'nav-tab-desktop flex-1 py-2.5 px-4 rounded-2xl font-title text-base flex items-center justify-center gap-2 transition-all bg-[#F3EEFC] text-[#7C3AED] shadow-xs border border-purple-200'
+          : 'nav-tab-desktop flex-1 py-2.5 px-4 rounded-2xl font-title text-base flex items-center justify-center gap-2 transition-all text-slate-600 hover:bg-stone-100 border border-transparent';
+      });
+
+      // 모바일 하단 탭 스타일
+      document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? 'nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all min-h-[54px] bg-[#F3EEFC] text-[#7C3AED]'
+          : 'nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all min-h-[54px] text-slate-500';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showModal(title, message, onConfirm, showCancel = true) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      const cancelBtn = document.getElementById('modal-cancel-btn');
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      cancelBtn.classList.toggle('hidden', !showCancel);
+      confirmBtn.onclick = () => {
+        closeModal();
+        if (onConfirm) onConfirm();
+      };
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    /* =====================================================================
+       8. TAB 1: 단원별 핵심 정리 & 음성 듣기 (TTS)
+    ===================================================================== */
+    function selectStudyUnit(unitNum) {
+      stopTTS();
+      state.studyUnit = unitNum;
+      const unitChapters = STUDY_CHAPTERS.filter(c => c.unit === unitNum);
+      if (!unitChapters.some(c => c.id === state.studyChapterId)) {
+        state.studyChapterId = unitChapters[0].id;
+      }
+
+      // 대단원 버튼 하이라이트
+      [2, 3, 4].forEach(u => {
+        const btn = document.getElementById(`study-unit-btn-${u}`);
+        const t = UNIT_THEME[u];
+        if (u === unitNum) {
+          btn.className = `study-unit-btn p-3 rounded-2xl border-2 text-left transition-all shadow-sm min-h-[68px] ${t.bg} ${t.border} ${t.text}`;
+        } else {
+          btn.className = 'study-unit-btn p-3 rounded-2xl border-2 border-stone-200 bg-white text-slate-600 text-left transition-all hover:bg-stone-50 min-h-[68px]';
+        }
+      });
+
+      renderStudyChips();
+      renderStudyChapter();
+    }
+
+    function renderStudyChips() {
+      const container = document.getElementById('study-chapter-chips');
+      const theme = UNIT_THEME[state.studyUnit];
+      const chapters = STUDY_CHAPTERS.filter(c => c.unit === state.studyUnit);
+
+      container.innerHTML = chapters.map(ch => {
+        const isActive = ch.id === state.studyChapterId;
+        return `
+          <button onclick="selectStudyChapter('${ch.id}')"
+            class="shrink-0 px-4 py-2.5 rounded-2xl border text-sm font-bold transition-all min-h-[44px] ${isActive ? theme.chipActive + ' shadow-xs' : theme.chipIdle}">
+            <span class="opacity-80 mr-1">${ch.code.split('-').slice(1).join('-')}</span>${ch.title}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectStudyChapter(chapterId) {
+      stopTTS();
+      state.studyChapterId = chapterId;
+      const ch = STUDY_CHAPTERS.find(c => c.id === chapterId);
+      if (ch && ch.unit !== state.studyUnit) {
+        state.studyUnit = ch.unit;
+        selectStudyUnit(ch.unit);
+        return;
+      }
+      renderStudyChips();
+      renderStudyChapter();
+    }
+
+    function renderStudyChapter() {
+      const ch = STUDY_CHAPTERS.find(c => c.id === state.studyChapterId);
+      const theme = UNIT_THEME[ch.unit];
+
+      // TTS 플레이어 테마 업데이트
+      const playerCard = document.getElementById('tts-player-card');
+      playerCard.className = `rounded-3xl p-4 sm:p-5 mb-5 border shadow-sm transition-colors ${theme.bg} ${theme.border} ${theme.text}`;
+      document.getElementById('tts-play-btn').style.backgroundColor = theme.accentHex;
+      document.getElementById('tts-status-text').textContent = `[${ch.title}] 핵심 요약을 음성으로 들을 수 있어요.`;
+
+      // 본문 렌더링
+      const contentEl = document.getElementById('study-content');
+      contentEl.innerHTML = `
+        <!-- 챕터 헤더 & 학습 목표 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-2 ${theme.bg} ${theme.text}">
+            <span>${theme.name}</span><span>·</span><span>${ch.code}</span>
+          </div>
+          <h2 class="font-title text-2xl sm:text-3xl text-slate-800 mb-3">${ch.title}</h2>
+          <div class="rounded-2xl p-4 ${theme.bg}/60 border ${theme.border}">
+            <div class="font-title text-base ${theme.text} mb-1.5">🎯 학습 목표</div>
+            <ul class="space-y-1 text-slate-700">
+              ${ch.goals.map(g => `<li class="flex items-start gap-2"><span class="${theme.text} font-bold">✓</span><span>${g}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <!-- 핵심 개념 정리 카드 -->
+        <div class="space-y-3">
+          ${ch.concepts.map(c => `
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-sm">
+              <h3 class="font-title text-lg sm:text-xl ${theme.text} mb-3 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color:${theme.accentHex}"></span>
+                <span>${c.heading}</span>
+              </h3>
+              <ul class="space-y-2.5 text-slate-700">
+                ${c.points.map(p => `<li class="flex items-start gap-2.5"><span class="text-stone-400 font-bold mt-0.5">•</span><span>${formatBoldPrefix(p)}</span></li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- 교과서 핵심 사례 & 사상가 포인트 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-amber-200/80 bg-amber-50/30 shadow-sm">
+          <h3 class="font-title text-lg sm:text-xl text-amber-800 mb-3">💡 교과서 핵심 사례 · 사상가 포인트</h3>
+          <div class="space-y-2.5">
+            ${ch.cases.map(item => `
+              <div class="p-3.5 rounded-2xl bg-white border border-amber-100 text-slate-700 shadow-xs">
+                ${formatBoldPrefix(item)}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 시험 직전 1분 요약 -->
+        <div class="rounded-3xl p-5 sm:p-6 border-2 ${theme.border} ${theme.bg} shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="font-title text-lg sm:text-xl ${theme.text}">⚡ 시험 직전 1분 요약</h3>
+            <button onclick="startChapterTTS()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white/90 ${theme.text} border ${theme.border} shadow-xs min-h-[34px]">
+              🔊 이 요약 듣기
+            </button>
+          </div>
+          <p class="text-slate-800 leading-relaxed font-medium">${ch.summary}</p>
+        </div>
+      `;
+
+      // 이전/다음 버튼 상태
+      const idx = STUDY_CHAPTERS.findIndex(c => c.id === state.studyChapterId);
+      document.getElementById('btn-prev-chapter').disabled = idx === 0;
+      document.getElementById('btn-prev-chapter').classList.toggle('opacity-40', idx === 0);
+      document.getElementById('btn-next-chapter').disabled = idx === STUDY_CHAPTERS.length - 1;
+      document.getElementById('btn-next-chapter').classList.toggle('opacity-40', idx === STUDY_CHAPTERS.length - 1);
+    }
+
+    function formatBoldPrefix(text) {
+      const colonIdx = text.indexOf(':');
+      if (colonIdx > 0 && colonIdx < 32) {
+        return `<strong class="text-slate-900">${text.slice(0, colonIdx + 1)}</strong>${text.slice(colonIdx + 1)}`;
+      }
+      return text;
+    }
+
+    function navigateChapter(delta) {
+      const idx = STUDY_CHAPTERS.findIndex(c => c.id === state.studyChapterId);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < STUDY_CHAPTERS.length) {
+        const target = STUDY_CHAPTERS[nextIdx];
+        state.studyChapterId = target.id;
+        selectStudyUnit(target.unit);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /* -------------------- Web Speech API (TTS) 엔진 -------------------- */
+    function setTTSSpeed(speed) {
+      state.ttsSpeed = speed;
+      document.querySelectorAll('.tts-speed-btn').forEach(btn => {
+        const active = parseFloat(btn.dataset.speed) === speed;
+        btn.className = active
+          ? 'tts-speed-btn px-2.5 py-1 rounded-xl text-xs font-bold min-h-[34px] bg-slate-800 text-white'
+          : 'tts-speed-btn px-2.5 py-1 rounded-xl text-xs font-bold min-h-[34px] text-slate-600 hover:bg-white';
+      });
+      // 재생 중 속도 변경 시 현재 문장부터 새 속도로 이어서 재생
+      if (state.ttsPlaying && !state.ttsPaused) {
+        window.speechSynthesis.cancel();
+        speakNextInQueue();
+      }
+    }
+
+    function buildChapterSentences(ch) {
+      const raw = `${ch.title} 핵심 요약입니다. ${ch.summary}`;
+      return raw.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 0);
+    }
+
+    function startChapterTTS() {
+      if (!('speechSynthesis' in window)) return;
+      stopTTS();
+      const ch = STUDY_CHAPTERS.find(c => c.id === state.studyChapterId);
+      state.ttsQueue = buildChapterSentences(ch);
+      state.ttsIndex = 0;
+      state.ttsPlaying = true;
+      state.ttsPaused = false;
+      updateTTSUI();
+      speakNextInQueue();
+    }
+
+    function playUnitAllSummaries() {
+      if (!('speechSynthesis' in window)) return;
+      stopTTS();
+      const unitChapters = STUDY_CHAPTERS.filter(c => c.unit === state.studyUnit);
+      const allSentences = [];
+      unitChapters.forEach(ch => {
+        allSentences.push(...buildChapterSentences(ch));
+      });
+      state.ttsQueue = allSentences;
+      state.ttsIndex = 0;
+      state.ttsPlaying = true;
+      state.ttsPaused = false;
+      document.getElementById('tts-status-text').textContent = `${UNIT_THEME[state.studyUnit].name} 전체 요약 연속 재생 중...`;
+      updateTTSUI();
+      speakNextInQueue();
+    }
+
+    function toggleTTSPlay() {
+      if (!('speechSynthesis' in window)) return;
+
+      if (!state.ttsPlaying) {
+        startChapterTTS();
+        return;
+      }
+
+      if (state.ttsPaused) {
+        state.ttsPaused = false;
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        } else {
+          speakNextInQueue();
+        }
+      } else {
+        state.ttsPaused = true;
+        window.speechSynthesis.pause();
+      }
+      updateTTSUI();
+    }
+
+    function stopTTS() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      state.ttsPlaying = false;
+      state.ttsPaused = false;
+      state.ttsQueue = [];
+      state.ttsIndex = 0;
+      updateTTSUI();
+    }
+
+    function speakNextInQueue() {
+      if (!state.ttsPlaying || state.ttsPaused) return;
+      if (state.ttsIndex >= state.ttsQueue.length) {
+        stopTTS();
+        document.getElementById('tts-status-text').textContent = '음성 요약 듣기가 완료되었습니다! 🎉';
+        return;
+      }
+
+      const text = state.ttsQueue[state.ttsIndex];
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ko-KR';
+      utter.rate = state.ttsSpeed;
+      utter.pitch = 1.0;
+
+      // 한국어 음성 우선 선택
+      const voices = window.speechSynthesis.getVoices();
+      const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('ko'));
+      if (koVoice) utter.voice = koVoice;
+
+      const sentBox = document.getElementById('tts-current-sentence');
+      sentBox.classList.remove('hidden');
+      sentBox.textContent = `🎙️ "${text}"`;
+
+      const progPill = document.getElementById('tts-progress-pill');
+      progPill.classList.remove('hidden');
+      progPill.textContent = `${state.ttsIndex + 1} / ${state.ttsQueue.length} 문장`;
+
+      utter.onend = () => {
+        if (state.ttsPlaying && !state.ttsPaused) {
+          state.ttsIndex++;
+          speakNextInQueue();
+        }
+      };
+
+      utter.onerror = () => {
+        // 취소 시 발생하는 interrupted 오류는 무시
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updateTTSUI() {
+      const wave = document.getElementById('tts-wave');
+      const icon = document.getElementById('tts-play-icon');
+      const label = document.getElementById('tts-play-label');
+      const sentBox = document.getElementById('tts-current-sentence');
+      const progPill = document.getElementById('tts-progress-pill');
+
+      if (state.ttsPlaying && !state.ttsPaused) {
+        wave.classList.remove('wave-paused');
+        icon.textContent = '⏸';
+        label.textContent = '일시정지';
+      } else if (state.ttsPlaying && state.ttsPaused) {
+        wave.classList.add('wave-paused');
+        icon.textContent = '▶';
+        label.textContent = '이어 듣기';
+      } else {
+        wave.classList.add('wave-paused');
+        icon.textContent = '▶';
+        label.textContent = '요약 듣기';
+        sentBox.classList.add('hidden');
+        progPill.classList.add('hidden');
+      }
+    }
+
+    /* =====================================================================
+       9. TAB 2: 핵심 단어 빈칸 퀴즈 (암기장)
+    ===================================================================== */
+    function setBlankMode(mode) {
+      state.blankMode = mode;
+      state.blankWrongOnly = false;
+      renderBlankSection();
+    }
+
+    function filterBlankUnit(unitVal) {
+      state.blankUnit = unitVal;
+      state.blankWrongOnly = false;
+      renderBlankSection();
+    }
+
+    function getFilteredBlanks() {
+      let list = state.blankUnit === 'all'
+        ? BLANK_QUIZZES
+        : BLANK_QUIZZES.filter(item => item.unit === state.blankUnit);
+
+      if (state.blankMode === 'test' && state.blankWrongOnly) {
+        list = list.filter(item => {
+          const rec = state.blankTestAnswers[item.id];
+          return rec && !rec.correct;
+        });
+      }
+      return list;
+    }
+
+    function renderBlankSection() {
+      // 모드 버튼 스타일
+      const flashBtn = document.getElementById('blank-mode-flash');
+      const testBtn = document.getElementById('blank-mode-test');
+      flashBtn.className = state.blankMode === 'flash'
+        ? 'px-3.5 py-2 rounded-xl text-sm font-bold transition-all min-h-[40px] bg-white text-slate-800 shadow-xs'
+        : 'px-3.5 py-2 rounded-xl text-sm font-bold transition-all min-h-[40px] text-slate-500';
+      testBtn.className = state.blankMode === 'test'
+        ? 'px-3.5 py-2 rounded-xl text-sm font-bold transition-all min-h-[40px] bg-white text-slate-800 shadow-xs'
+        : 'px-3.5 py-2 rounded-xl text-sm font-bold transition-all min-h-[40px] text-slate-500';
+
+      document.getElementById('blank-flash-controls').classList.toggle('hidden', state.blankMode !== 'flash');
+      document.getElementById('blank-test-controls').classList.toggle('hidden', state.blankMode !== 'test');
+
+      // 단원 필터 버튼 스타일
+      ['all', 2, 3, 4].forEach(u => {
+        const btn = document.getElementById(`blank-unit-${u}`);
+        const isActive = state.blankUnit === u;
+        if (u === 'all') {
+          btn.className = isActive
+            ? 'blank-unit-btn px-3.5 py-2 rounded-xl text-sm font-bold border transition-all min-h-[40px] bg-slate-800 text-white border-slate-800'
+            : 'blank-unit-btn px-3.5 py-2 rounded-xl text-sm font-bold border transition-all min-h-[40px] bg-white text-slate-600 border-stone-200';
+        } else {
+          const t = UNIT_THEME[u];
+          btn.className = isActive
+            ? `blank-unit-btn px-3.5 py-2 rounded-xl text-sm font-bold border transition-all min-h-[40px] ${t.chipActive}`
+            : `blank-unit-btn px-3.5 py-2 rounded-xl text-sm font-bold border transition-all min-h-[40px] ${t.chipIdle}`;
+        }
+      });
+
+      const list = getFilteredBlanks();
+      const container = document.getElementById('blank-list-container');
+
+      if (state.blankMode === 'flash') {
+        container.innerHTML = list.map((item, idx) => {
+          const t = UNIT_THEME[item.unit];
+          const revealed = !!state.blankRevealed[item.id];
+          const blankHtml = revealed
+            ? `<button onclick="toggleSingleBlank(${item.id})" class="blank-pill ${t.bg} ${t.text} border-2 ${t.border} shadow-xs">${item.answer}</button>`
+            : `<button onclick="toggleSingleBlank(${item.id})" class="blank-pill bg-stone-100 text-stone-400 border-2 border-dashed border-stone-300 hover:bg-stone-200">터치 확인</button>`;
+
+          return `
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200 shadow-xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${t.bg} ${t.text}">${item.ch}</span>
+                <span class="text-xs text-slate-400 font-bold">#${idx + 1}</span>
+              </div>
+              <p class="text-slate-800 leading-relaxed">${item.sentence.replace('[BLANK]', blankHtml)}</p>
+            </div>
+          `;
+        }).join('');
+      } else {
+        // 선택 암기 테스트 모드 통계 업데이트
+        const baseList = state.blankUnit === 'all'
+          ? BLANK_QUIZZES
+          : BLANK_QUIZZES.filter(i => i.unit === state.blankUnit);
+        const correctCnt = baseList.filter(i => state.blankTestAnswers[i.id]?.correct).length;
+        const wrongCnt = baseList.filter(i => state.blankTestAnswers[i.id] && !state.blankTestAnswers[i.id].correct).length;
+        const pct = baseList.length ? Math.round((correctCnt / baseList.length) * 100) : 0;
+
+        document.getElementById('blank-correct-count').textContent = correctCnt;
+        document.getElementById('blank-total-count').textContent = baseList.length;
+        document.getElementById('blank-percent').textContent = `${pct}%`;
+        document.getElementById('blank-progress-bar').style.width = `${pct}%`;
+        document.getElementById('btn-retry-wrong-blanks').classList.toggle('hidden', wrongCnt === 0 || state.blankWrongOnly);
+
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white rounded-3xl p-8 text-center border border-stone-200">
+              <div class="text-4xl mb-2">🎉</div>
+              <p class="font-title text-xl text-slate-800 mb-2">틀린 단어가 모두 암기되었습니다!</p>
+              <button onclick="setBlankMode('test')" class="px-5 py-2.5 rounded-2xl bg-[#2A9D8F] text-white font-bold text-sm mt-2 min-h-[44px]">전체 단어로 돌아가기</button>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = list.map((item, idx) => {
+          const t = UNIT_THEME[item.unit];
+          const rec = state.blankTestAnswers[item.id];
+          // 고정된 결정적 순서로 보기 섞기 (item.id 기반)
+          const choices = deterministicShuffle([item.answer, ...item.distractors], item.id);
+
+          let blankPill = `<span class="blank-pill bg-stone-100 text-stone-400 border-2 border-dashed border-stone-300">? ? ?</span>`;
+          if (rec) {
+            blankPill = rec.correct
+              ? `<span class="blank-pill bg-emerald-100 text-emerald-700 border-2 border-emerald-300">${item.answer} ✓</span>`
+              : `<span class="blank-pill bg-rose-100 text-rose-700 border-2 border-rose-300">${item.answer}</span>`;
+          }
+
+          return `
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border ${rec ? (rec.correct ? 'border-emerald-200' : 'border-rose-200') : 'border-stone-200'} shadow-xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${t.bg} ${t.text}">${item.ch}</span>
+                <span class="text-xs font-bold ${rec ? (rec.correct ? 'text-emerald-600' : 'text-rose-500') : 'text-slate-400'}">
+                  ${rec ? (rec.correct ? '암기 완료!' : '오답 - 다시 확인!') : `#${idx + 1}`}
+                </span>
+              </div>
+              <p class="text-slate-800 leading-relaxed mb-3.5">${item.sentence.replace('[BLANK]', blankPill)}</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${choices.map(choice => {
+                  let btnCls = 'bg-stone-50 hover:bg-stone-100 text-slate-700 border-stone-200';
+                  if (rec) {
+                    if (choice === item.answer) {
+                      btnCls = 'bg-emerald-500 text-white border-emerald-500';
+                    } else if (choice === rec.selected && !rec.correct) {
+                      btnCls = 'bg-rose-500 text-white border-rose-500';
+                    } else {
+                      btnCls = 'bg-stone-50 text-slate-400 border-stone-100';
+                    }
+                  }
+                  return `
+                    <button onclick="answerBlankTest(${item.id}, '${choice.replace(/'/g, "\\'")}')"
+                      class="py-2.5 px-3 rounded-2xl border text-sm font-bold transition-all min-h-[44px] ${btnCls}">
+                      ${choice}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function deterministicShuffle(arr, seed) {
+      const copy = [...arr];
+      let s = seed * 9301 + 49297;
+      for (let i = copy.length - 1; i > 0; i--) {
+        s = (s * 9301 + 49297) % 233280;
+        const j = s % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function toggleSingleBlank(id) {
+      state.blankRevealed[id] = !state.blankRevealed[id];
+      renderBlankSection();
+    }
+
+    function toggleAllBlanks(reveal) {
+      const list = getFilteredBlanks();
+      list.forEach(item => { state.blankRevealed[item.id] = reveal; });
+      renderBlankSection();
+    }
+
+    function answerBlankTest(id, selected) {
+      const item = BLANK_QUIZZES.find(b => b.id === id);
+      state.blankTestAnswers[id] = {
+        selected,
+        correct: selected === item.answer
+      };
+      renderBlankSection();
+    }
+
+    function startWrongBlanksOnly() {
+      const baseList = state.blankUnit === 'all'
+        ? BLANK_QUIZZES
+        : BLANK_QUIZZES.filter(i => i.unit === state.blankUnit);
+      baseList.forEach(item => {
+        if (state.blankTestAnswers[item.id] && !state.blankTestAnswers[item.id].correct) {
+          // 오답 기록을 유지하여 필터링하되 바로 다시 풀 수 있게 함
+        }
+      });
+      state.blankWrongOnly = true;
+      // 틀린 항목들만 추출해 선택 초기화
+      const wrongIds = baseList
+        .filter(item => state.blankTestAnswers[item.id] && !state.blankTestAnswers[item.id].correct)
+        .map(i => i.id);
+      wrongIds.forEach(id => { state.blankTestAnswers[id] = { selected: null, correct: false }; });
+      renderBlankSection();
+    }
+
+    function resetBlankTest() {
+      const baseList = state.blankUnit === 'all'
+        ? BLANK_QUIZZES
+        : BLANK_QUIZZES.filter(i => i.unit === state.blankUnit);
+      baseList.forEach(i => delete state.blankTestAnswers[i.id]);
+      state.blankWrongOnly = false;
+      renderBlankSection();
+    }
+
+    /* =====================================================================
+       10. TAB 3: 단원별 연습 문제 (5지 선다형)
+    ===================================================================== */
+    function selectPracticeUnit(unitNum) {
+      state.practiceUnit = unitNum;
+      [2, 3, 4].forEach(u => {
+        const btn = document.getElementById(`practice-unit-${u}`);
+        const t = UNIT_THEME[u];
+        btn.className = u === unitNum
+          ? `practice-unit-btn p-3 rounded-2xl border-2 text-center font-bold transition-all min-h-[58px] shadow-xs ${t.bg} ${t.border} ${t.text}`
+          : 'practice-unit-btn p-3 rounded-2xl border-2 border-stone-200 bg-white text-slate-600 text-center font-bold transition-all hover:bg-stone-50 min-h-[58px]';
+      });
+      renderPracticeUI();
+    }
+
+    function renderPracticeUI() {
+      const u = state.practiceUnit;
+      const t = UNIT_THEME[u];
+      const questions = PRACTICE_QUESTIONS[u];
+      const currentIdx = state.practiceIdx[u];
+      const answers = state.practiceAnswers[u];
+
+      // 진도 및 정답률 계산
+      const answeredKeys = Object.keys(answers);
+      const answeredCount = answeredKeys.length;
+      const correctCount = answeredKeys.filter(k => answers[k] === questions[k].answer).length;
+      const accuracy = answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const progressPct = Math.round((answeredCount / questions.length) * 100);
+
+      document.getElementById('practice-progress-text').textContent = `진도: ${answeredCount} / ${questions.length} 문제`;
+      document.getElementById('practice-accuracy-text').textContent = `정답률: ${accuracy}% (${correctCount}개 정답)`;
+      const bar = document.getElementById('practice-progress-bar');
+      bar.style.width = `${progressPct}%`;
+      bar.style.backgroundColor = t.accentHex;
+
+      // 문제 번호 칩
+      const nav = document.getElementById('practice-q-nav');
+      nav.innerHTML = questions.map((_, i) => {
+        const ans = answers[i];
+        const isCurrent = i === currentIdx;
+        let cls = 'bg-white text-slate-600 border-stone-200';
+        if (ans !== undefined) {
+          cls = ans === questions[i].answer
+            ? 'bg-emerald-100 text-emerald-700 border-emerald-300'
+            : 'bg-rose-100 text-rose-700 border-rose-300';
+        }
+        if (isCurrent) {
+          cls += ' ring-2 ring-slate-800 ring-offset-1';
+        }
+        return `
+          <button onclick="jumpPracticeQ(${i})" class="shrink-0 w-10 h-10 rounded-xl border font-bold text-sm transition-all ${cls}">
+            ${i + 1}
+          </button>
+        `;
+      }).join('');
+
+      // 현재 문제 카드
+      const qObj = questions[currentIdx];
+      const userAns = answers[currentIdx];
+      const isAnswered = userAns !== undefined;
+
+      const card = document.getElementById('practice-question-card');
+      card.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${t.bg} ${t.text}">${t.name} · 문제 ${currentIdx + 1} / ${questions.length}</span>
+          ${isAnswered ? `<span class="text-sm font-bold ${userAns === qObj.answer ? 'text-emerald-600' : 'text-rose-500'}">${userAns === qObj.answer ? '⭕ 정답입니다!' : '❌ 오답입니다'}</span>` : ''}
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg leading-relaxed mb-5">${qObj.q}</h3>
+        <div class="space-y-2.5">
+          ${qObj.options.map((opt, oi) => {
+            let optCls = 'bg-stone-50 hover:bg-stone-100 border-stone-200 text-slate-800';
+            if (isAnswered) {
+              if (oi === qObj.answer) {
+                optCls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
+              } else if (oi === userAns && userAns !== qObj.answer) {
+                optCls = 'bg-rose-50 border-rose-400 text-rose-900';
+              } else {
+                optCls = 'bg-stone-50/50 border-stone-100 text-slate-400';
+              }
+            }
+            return `
+              <button onclick="selectPracticeOption(${oi})" ${isAnswered ? 'disabled' : ''}
+                class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-start gap-2.5 min-h-[52px] ${optCls}">
+                <span class="font-bold shrink-0">${CIRCLED[oi]}</span>
+                <span class="leading-snug">${opt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${isAnswered ? `
+          <div class="mt-5 p-4 rounded-2xl bg-[#FDFBF7] border border-amber-200 animate-fade-in">
+            <div class="font-title text-base text-amber-800 mb-1">💡 정답 해설 (정답: ${CIRCLED[qObj.answer]})</div>
+            <p class="text-slate-700 text-sm leading-relaxed">${qObj.exp}</p>
+          </div>
+        ` : ''}
+      `;
+
+      // 이전/다음 버튼 활성화
+      document.getElementById('btn-practice-prev').disabled = currentIdx === 0;
+      document.getElementById('btn-practice-prev').classList.toggle('opacity-40', currentIdx === 0);
+      document.getElementById('btn-practice-next').disabled = currentIdx === questions.length - 1;
+      document.getElementById('btn-practice-next').classList.toggle('opacity-40', currentIdx === questions.length - 1);
+    }
+
+    function selectPracticeOption(optIdx) {
+      const u = state.practiceUnit;
+      const qIdx = state.practiceIdx[u];
+      state.practiceAnswers[u][qIdx] = optIdx;
+      renderPracticeUI();
+    }
+
+    function jumpPracticeQ(idx) {
+      state.practiceIdx[state.practiceUnit] = idx;
+      renderPracticeUI();
+    }
+
+    function movePracticeQ(delta) {
+      const u = state.practiceUnit;
+      const next = state.practiceIdx[u] + delta;
+      if (next >= 0 && next < PRACTICE_QUESTIONS[u].length) {
+        state.practiceIdx[u] = next;
+        renderPracticeUI();
+      }
+    }
+
+    function resetPracticeUnit() {
+      const u = state.practiceUnit;
+      showModal('연습 문제 초기화', `${UNIT_THEME[u].name} 연습 문제 기록을 초기화하고 처음부터 다시 풀까요?`, () => {
+        state.practiceAnswers[u] = {};
+        state.practiceIdx[u] = 0;
+        renderPracticeUI();
+      });
+    }
+
+    /* =====================================================================
+       11. TAB 4: 기말고사 실전 모의고사 (20문항)
+    ===================================================================== */
+    function startMockExam(isRetryWrong = false, wrongList = []) {
+      clearInterval(state.mockTimerId);
+      state.mockIsRetryMode = isRetryWrong;
+
+      if (isRetryWrong) {
+        state.mockQuestions = [...wrongList];
+        state.mockTimeLeft = Math.max(5, wrongList.length * 1.5) * 60;
+        document.getElementById('mock-mode-badge').textContent = `오답 다시 풀기 (${wrongList.length}문항)`;
+      } else {
+        const shouldShuffle = document.getElementById('mock-shuffle-toggle').checked;
+        state.mockQuestions = [...MOCK_EXAM_QUESTIONS];
+        if (shouldShuffle) {
+          for (let i = state.mockQuestions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [state.mockQuestions[i], state.mockQuestions[j]] = [state.mockQuestions[j], state.mockQuestions[i]];
+          }
+        }
+        state.mockTimeLeft = 25 * 60;
+        document.getElementById('mock-mode-badge').textContent = '실전 모의고사 (20문항)';
+      }
+
+      state.mockAnswers = {};
+      state.mockCurrentIdx = 0;
+      state.mockPaused = false;
+      state.mockSubmitted = false;
+      state.mockActive = true;
+
+      document.getElementById('mock-start-screen').classList.add('hidden');
+      document.getElementById('mock-result-screen').classList.add('hidden');
+      document.getElementById('mock-exam-screen').classList.remove('hidden');
+
+      updateMockTimerDisplay();
+      state.mockTimerId = setInterval(() => {
+        if (!state.mockPaused && state.mockActive) {
+          state.mockTimeLeft--;
+          updateMockTimerDisplay();
+          if (state.mockTimeLeft <= 0) {
+            clearInterval(state.mockTimerId);
+            submitMockExam();
+          }
+        }
+      }, 1000);
+
+      renderMockExamUI();
+    }
+
+    function updateMockTimerDisplay() {
+      const m = String(Math.floor(state.mockTimeLeft / 60)).padStart(2, '0');
+      const s = String(state.mockTimeLeft % 60).padStart(2, '0');
+      const el = document.getElementById('mock-timer-display');
+      el.textContent = `${m}:${s}`;
+      el.classList.toggle('text-rose-600', state.mockTimeLeft <= 180);
+    }
+
+    function toggleMockTimer() {
+      state.mockPaused = !state.mockPaused;
+      document.getElementById('btn-mock-pause').textContent = state.mockPaused ? '재개' : '일시정지';
+    }
+
+    function renderMockExamUI() {
+      const total = state.mockQuestions.length;
+      const answeredCount = Object.keys(state.mockAnswers).length;
+      document.getElementById('mock-answered-count').textContent = `${answeredCount} / ${total} 풀음`;
+
+      // 문항 그리드
+      const grid = document.getElementById('mock-q-grid');
+      grid.innerHTML = state.mockQuestions.map((_, i) => {
+        const solved = state.mockAnswers[i] !== undefined;
+        const isCurr = i === state.mockCurrentIdx;
+        let cls = solved
+          ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
+          : 'bg-stone-50 text-slate-600 border-stone-200';
+        if (isCurr) cls += ' ring-2 ring-slate-800 ring-offset-1';
+        return `
+          <button onclick="jumpMockQ(${i})" class="h-10 rounded-xl border font-bold text-sm transition-all ${cls}">
+            ${i + 1}
+          </button>
+        `;
+      }).join('');
+
+      // 현재 문제 카드
+      const qObj = state.mockQuestions[state.mockCurrentIdx];
+      const t = UNIT_THEME[qObj.unit];
+      const userAns = state.mockAnswers[state.mockCurrentIdx];
+
+      document.getElementById('mock-question-card').innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${t.bg} ${t.text}">${t.name}</span>
+          <span class="font-title text-base text-slate-500">문항 ${state.mockCurrentIdx + 1} / ${total}</span>
+        </div>
+        <h3 class="font-bold text-slate-900 text-lg leading-relaxed mb-5">${state.mockCurrentIdx + 1}. ${qObj.q}</h3>
+        <div class="space-y-2.5">
+          ${qObj.options.map((opt, oi) => {
+            const selected = userAns === oi;
+            const cls = selected
+              ? 'bg-[#F3EEFC] border-[#8B5CF6] text-[#5B21B6] font-bold shadow-xs'
+              : 'bg-stone-50 hover:bg-stone-100 border-stone-200 text-slate-800';
+            return `
+              <button onclick="selectMockOption(${oi})"
+                class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-start gap-2.5 min-h-[52px] ${cls}">
+                <span class="font-bold shrink-0">${CIRCLED[oi]}</span>
+                <span class="leading-snug">${opt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.getElementById('btn-mock-prev').disabled = state.mockCurrentIdx === 0;
+      document.getElementById('btn-mock-prev').classList.toggle('opacity-40', state.mockCurrentIdx === 0);
+      const nextBtn = document.getElementById('btn-mock-next');
+      if (state.mockCurrentIdx === total - 1) {
+        nextBtn.textContent = '제출하기 ✓';
+        nextBtn.onclick = openSubmitModal;
+      } else {
+        nextBtn.textContent = '다음 →';
+        nextBtn.onclick = () => moveMockQ(1);
+      }
+    }
+
+    function selectMockOption(optIdx) {
+      state.mockAnswers[state.mockCurrentIdx] = optIdx;
+      renderMockExamUI();
+    }
+
+    function jumpMockQ(idx) {
+      state.mockCurrentIdx = idx;
+      renderMockExamUI();
+    }
+
+    function moveMockQ(delta) {
+      const next = state.mockCurrentIdx + delta;
+      if (next >= 0 && next < state.mockQuestions.length) {
+        state.mockCurrentIdx = next;
+        renderMockExamUI();
+      }
+    }
+
+    function openSubmitModal() {
+      const total = state.mockQuestions.length;
+      const unanswered = total - Object.keys(state.mockAnswers).length;
+      const msg = unanswered > 0
+        ? `아직 풀지 않은 문제가 ${unanswered}개 있습니다. 그대로 채점하고 결과를 확인할까요?`
+        : `모든 문제를 다 풀었습니다! 답안을 제출하고 점수를 확인할까요?`;
+      showModal('답안 제출 확인', msg, submitMockExam, true);
+    }
+
+    function submitMockExam() {
+      clearInterval(state.mockTimerId);
+      state.mockActive = false;
+      state.mockSubmitted = true;
+
+      const total = state.mockQuestions.length;
+      let correctCount = 0;
+      const unitStats = {
+        2: { total: 0, correct: 0 },
+        3: { total: 0, correct: 0 },
+        4: { total: 0, correct: 0 }
+      };
+
+      state.mockQuestions.forEach((q, i) => {
+        unitStats[q.unit].total++;
+        if (state.mockAnswers[i] === q.answer) {
+          correctCount++;
+          unitStats[q.unit].correct++;
+        }
+      });
+
+      const score = Math.round((correctCount / total) * 100);
+      document.getElementById('mock-score-val').textContent = score;
+
+      let msg = '조금만 더 복습하면 충분히 고득점을 받을 수 있어요! 💪';
+      if (score === 100) msg = '완벽한 만점입니다! 기말고사 100점 예감이에요! 🎉';
+      else if (score >= 85) msg = '아주 훌륭해요! 틀린 문제만 가볍게 확인해 보세요! 🌟';
+      else if (score >= 70) msg = '잘했어요! 오답 해설을 보며 취약한 개념을 채워 보세요! 👍';
+      document.getElementById('mock-grade-msg').textContent = `${total}문항 중 ${correctCount}문항 정답 · ${msg}`;
+
+      // 단원별 성취도 막대 그래프
+      const barsHtml = [2, 3, 4].map(u => {
+        const st = unitStats[u];
+        if (st.total === 0) return '';
+        const pct = Math.round((st.correct / st.total) * 100);
+        const t = UNIT_THEME[u];
+        return `
+          <div>
+            <div class="flex justify-between text-sm font-bold mb-1">
+              <span class="${t.text}">${t.name}</span>
+              <span class="text-slate-700">${st.correct} / ${st.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background-color:${t.accentHex}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('mock-unit-bars').innerHTML = barsHtml;
+
+      const wrongCount = total - correctCount;
+      document.getElementById('btn-mock-retry-wrong').classList.toggle('hidden', wrongCount === 0);
+
+      document.getElementById('mock-exam-screen').classList.add('hidden');
+      document.getElementById('mock-result-screen').classList.remove('hidden');
+
+      filterMockReview(wrongCount > 0 ? 'wrong' : 'all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterMockReview(mode) {
+      state.mockReviewFilter = mode;
+      document.getElementById('mock-review-wrong').className = mode === 'wrong'
+        ? 'px-3.5 py-1.5 rounded-xl text-sm font-bold min-h-[38px] bg-rose-500 text-white'
+        : 'px-3.5 py-1.5 rounded-xl text-sm font-bold min-h-[38px] text-slate-600';
+      document.getElementById('mock-review-all').className = mode === 'all'
+        ? 'px-3.5 py-1.5 rounded-xl text-sm font-bold min-h-[38px] bg-slate-800 text-white'
+        : 'px-3.5 py-1.5 rounded-xl text-sm font-bold min-h-[38px] text-slate-600';
+
+      const items = state.mockQuestions
+        .map((q, i) => ({ q, i, userAns: state.mockAnswers[i], isCorrect: state.mockAnswers[i] === q.answer }))
+        .filter(item => mode === 'all' || !item.isCorrect);
+
+      const listEl = document.getElementById('mock-review-list');
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 text-center border border-stone-200">
+            <div class="text-4xl mb-2">🌟</div>
+            <p class="font-title text-xl text-slate-800">틀린 문제가 하나도 없습니다!</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map(({ q, i, userAns, isCorrect }) => {
+        const t = UNIT_THEME[q.unit];
+        return `
+          <div class="bg-white rounded-3xl p-5 border-2 ${isCorrect ? 'border-emerald-200' : 'border-rose-200'} shadow-xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${t.bg} ${t.text}">${t.name}</span>
+              <span class="text-sm font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-500'}">
+                ${isCorrect ? '⭕ 정답' : '❌ 오답'}
+              </span>
+            </div>
+            <p class="font-bold text-slate-900 mb-3">${i + 1}. ${q.q}</p>
+            <div class="text-sm space-y-1 mb-3">
+              <div><span class="font-bold text-slate-500">내 답안:</span> <span class="${isCorrect ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold'}">${userAns !== undefined ? CIRCLED[userAns] + ' ' + q.options[userAns] : '미응답'}</span></div>
+              <div><span class="font-bold text-slate-500">정답:</span> <span class="text-emerald-700 font-bold">${CIRCLED[q.answer]} ${q.options[q.answer]}</span></div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#FDFBF7] border border-amber-200/80 text-sm text-slate-700 leading-relaxed">
+              <strong class="text-amber-800">💡 해설:</strong> ${q.exp}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function retryWrongMockQuestions() {
+      const wrongList = state.mockQuestions.filter((q, i) => state.mockAnswers[i] !== q.answer);
+      if (wrongList.length > 0) {
+        startMockExam(true, wrongList);
+      }
+    }
+
+    function resetMockToStart() {
+      clearInterval(state.mockTimerId);
+      state.mockActive = false;
+      document.getElementById('mock-exam-screen').classList.add('hidden');
+      document.getElementById('mock-result-screen').classList.add('hidden');
+      document.getElementById('mock-start-screen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
